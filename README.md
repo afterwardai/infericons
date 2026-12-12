@@ -6,10 +6,24 @@ GPU providers, GPU and chip companies, sandbox companies, projects, tools and
 generic glyphs.
 [`NOTICE.md`](NOTICE.md) states what you can redistribute.
 
+## Install
+
+React:
+
+```bash
+npm install github:afterwardai/infericon
+```
+
+SwiftUI, in `Package.swift`:
+
+```swift
+.package(url: "https://github.com/afterwardai/infericon", branch: "main")
+```
+
 ## React
 
 ```tsx
-import { Claude, OpenAIColor, GpuGlyph } from 'infericons'          // tree-shakable
+import { Claude, Openai, GpuGlyph } from 'infericons'               // tree-shakable
 import { InferenceIcon } from 'infericons/registry'                  // by id; imports every icon
 import { brandForModel, organizations } from 'infericons/catalog'    // data only
 import { directoryLogos } from 'infericons/directory'                // URL of each organization logo
@@ -99,7 +113,9 @@ npm run check
 `collect` reads the `inferx`, `compute-hub` and `compute-spot` checkouts beside
 this folder (or under `INFERICON_SOURCES`), and needs macOS with Swift. Run
 `node scripts/collect.mjs --refresh-models` to read the model list again.
-`npm run preview` writes a searchable gallery to `preview/index.html`.
+`npm run preview` writes a gallery to `preview/index.html`. Press `/` to search,
+pick React, SwiftUI or SVG, then press Copy on a logo. Open a logo to see each
+variant and to download its file.
 
 Run the Swift tests with Xcode:
 

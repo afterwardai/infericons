@@ -1,23 +1,62 @@
 {
-  "name": "infericons-workspace",
+  "name": "infericons",
+  "version": "0.1.0",
+  "description": "Logos and icons for the inference market, for React",
+  "license": "MIT",
   "private": true,
   "type": "module",
-  "workspaces": [
-    "packages/react"
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./packages/react/dist/index.d.ts",
+      "default": "./packages/react/dist/index.js"
+    },
+    "./registry": {
+      "types": "./packages/react/dist/registry.d.ts",
+      "default": "./packages/react/dist/registry.js"
+    },
+    "./catalog": {
+      "types": "./packages/react/dist/catalog.d.ts",
+      "default": "./packages/react/dist/catalog.js"
+    },
+    "./logo": {
+      "types": "./packages/react/dist/logo.d.ts",
+      "default": "./packages/react/dist/logo.js"
+    },
+    "./directory": {
+      "types": "./packages/react/dist/directory.d.ts",
+      "default": "./packages/react/dist/directory.js"
+    }
+  },
+  "files": [
+    "packages/react/dist",
+    "packages/react/assets",
+    "NOTICE.md",
+    "licenses"
   ],
   "scripts": {
     "collect": "node scripts/collect.mjs",
     "generate": "node scripts/generate.mjs",
-    "build": "npm run generate && npm run build -w packages/react",
+    "build": "npm run generate && npm run compile",
+    "compile": "rm -rf packages/react/dist && tsc -p packages/react",
+    "prepare": "npm run compile",
     "check": "node scripts/check.mjs",
-    "preview": "node scripts/check.mjs --preview",
+    "preview": "node scripts/gallery.mjs",
     "fetch": "node scripts/fetch.mjs"
+  },
+  "peerDependencies": {
+    "react": ">=18"
   },
   "devDependencies": {
     "@lobehub/icons-static-svg": "^1.107.0",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
     "lucide-static": "^1.91.0",
+    "react": "^19",
+    "react-dom": "^19",
     "simple-icons": "^16.40.0",
     "svgpath": "^2.7.2",
+    "typescript": "^5",
     "yaml": "^2.9.1"
   }
 }

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Infericons</title>
+<link rel="stylesheet" href="gallery.css">
+
+<header class="nav">
+  <div class="wrap bar">
+    <a class="home" href="#">Infericons</a>
+    <label class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="q" type="search" placeholder="Search logos" autocomplete="off" spellcheck="false" aria-label="Search logos">
+      <kbd>/</kbd>
+    </label>
+    <div class="copy-as">
+      <span>Copy as</span>
+      <div class="segmented" id="format" role="group" aria-label="Copy format"></div>
+    </div>
+  </div>
+  <nav class="wrap chips" id="chips" aria-label="Categories"></nav>
+</header>
+
+<main class="wrap">
+  <div class="hero" id="hero">
+    <div class="floats left"></div>
+    <div class="floats right"></div>
+    <h1>Every logo in inference.</h1>
+    <p>Find it. Copy it. Ship it, in React or SwiftUI.</p>
+    <dl class="totals" id="totals"></dl>
+    <div class="install" id="install">
+      <div><span>React</span><code><span class="t-keyword">npm install</span> <span class="t-string">github:afterwardai/infericon</span></code><button class="pill" data-name="install command">Copy</button></div>
+      <div><span>SwiftUI</span><code id="swift-line">.package(
+    url: "https://github.com/afterwardai/infericon",
+    branch: "main"
+)</code><button class="pill" data-name="Swift package line">Copy</button></div>
+    </div>
+  </div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <ul class="grid" id="grid"></ul>
+  <div class="empty" id="empty" hidden>
+    <h2>No logos found.</h2>
+    <p>Try a shorter name, or look in all categories.</p>
+    <button class="pill" id="reset">Show all</button>
+  </div>
+  <div id="more"></div>
+  <footer>Logos belong to their owners.</footer>
+</main>
+
+<dialog id="sheet" aria-labelledby="title">
+  <button class="close" id="close" aria-label="Close">✕</button>
+  <h2 id="title"></h2>
+  <p class="note" id="note"></p>
+  <div class="stage" id="stage"></div>
+  <div class="segmented small" id="ground" role="group" aria-label="Background"></div>
+  <div class="variants" id="variants"></div>
+  <div class="code">
+    <div class="code-bar">
+      <div class="segmented small" id="tabs" role="group" aria-label="Code format"></div>
+      <button class="pill primary" id="copy">Copy</button>
+    </div>
+    <pre><code id="snippet"></code></pre>
+  </div>
+  <a class="download" id="download">Download file</a>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="data.js"></script>
+<script src="gallery.js"></script>
