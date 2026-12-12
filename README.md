@@ -106,3 +106,15 @@ Run the Swift tests with Xcode:
 ```bash
 xcodebuild test -scheme Infericons-Package -destination 'platform=macOS'
 ```
+
+## Logos and license
+
+The code is under the [MIT license](LICENSE). The logos are not.
+
+Each logo and name is the property and trademark of its owner. They are here
+only to identify that company, model or product. Their presence does not mean
+that the owner endorses this project, and this repository gives you no right to
+use them. Follow the brand rules of each owner. [NOTICE.md](NOTICE.md) states
+the source and license of each set, and some sets have no license.
+
+If you own a logo and want it changed or removed, open an issue.
