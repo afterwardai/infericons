@@ -96,6 +96,8 @@ for (const id of Object.keys(catalog.glyphs)) {
   entries.push({ id: `glyph-${id}`, name, kinds: ['glyph'], keys: [`glyph/${id}`], terms: `${id} icon glyph` })
 }
 
+for (const e of entries) if (e.company) e.category = byId.get(e.company)?.categories[0]
+
 // A GPU name such as H100 finds the company that makes it.
 for (const gpu of catalog.gpus) {
   const maker = entries.find((e) => e.kinds[0] !== 'model' && gpu.brand && e.keys[0]?.startsWith(`${gpu.brand}/`))

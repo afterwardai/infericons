@@ -1,6 +1,6 @@
 {
   "name": "infericons",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Logos and icons for the inference market, for React",
   "license": "MIT",
   "keywords": [
@@ -44,6 +44,50 @@
     "./directory": {
       "types": "./packages/react/dist/directory.d.ts",
       "default": "./packages/react/dist/directory.js"
+    },
+    "./models": {
+      "types": "./packages/react/dist/sets/models.d.ts",
+      "default": "./packages/react/dist/sets/models.js"
+    },
+    "./labs": {
+      "types": "./packages/react/dist/sets/labs.d.ts",
+      "default": "./packages/react/dist/sets/labs.js"
+    },
+    "./providers": {
+      "types": "./packages/react/dist/sets/providers.d.ts",
+      "default": "./packages/react/dist/sets/providers.js"
+    },
+    "./gateways": {
+      "types": "./packages/react/dist/sets/gateways.d.ts",
+      "default": "./packages/react/dist/sets/gateways.js"
+    },
+    "./neoclouds": {
+      "types": "./packages/react/dist/sets/neoclouds.d.ts",
+      "default": "./packages/react/dist/sets/neoclouds.js"
+    },
+    "./hyperscalers": {
+      "types": "./packages/react/dist/sets/hyperscalers.d.ts",
+      "default": "./packages/react/dist/sets/hyperscalers.js"
+    },
+    "./gpu-providers": {
+      "types": "./packages/react/dist/sets/gpu-providers.d.ts",
+      "default": "./packages/react/dist/sets/gpu-providers.js"
+    },
+    "./gpu-companies": {
+      "types": "./packages/react/dist/sets/gpu-companies.d.ts",
+      "default": "./packages/react/dist/sets/gpu-companies.js"
+    },
+    "./gpus": {
+      "types": "./packages/react/dist/sets/gpus.d.ts",
+      "default": "./packages/react/dist/sets/gpus.js"
+    },
+    "./sandboxes": {
+      "types": "./packages/react/dist/sets/sandboxes.d.ts",
+      "default": "./packages/react/dist/sets/sandboxes.js"
+    },
+    "./glyphs": {
+      "types": "./packages/react/dist/sets/glyphs.d.ts",
+      "default": "./packages/react/dist/sets/glyphs.js"
     }
   },
   "files": [

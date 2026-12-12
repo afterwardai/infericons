@@ -38,6 +38,28 @@ npm install infericons
 
 Needs React 18 or newer.
 
+### Keep your bundle small
+
+Import one icon, or one set. Your app then ships only that artwork.
+
+| Import | Gives | Minified, gzipped |
+|---|---|---|
+| `infericons` | one named icon, such as `Claude` | about 1 KB for one |
+| `infericons/glyphs` | interface icons | per icon |
+| `infericons/gpus` | `<GpuLogo id="h100-sxm" />` | 2 KB |
+| `infericons/sandboxes` | `<SandboxLogo id="…" />` | 8 KB |
+| `infericons/labs` | `<LabLogo id="…" />` | 45 KB |
+| `infericons/models` | `<ModelLogo id="claude-sonnet-5-5" />` | 126 KB |
+| `infericons/providers` | `<ProviderLogo id="…" />` | 236 KB |
+| `infericons/logo` | `<CompanyLogo>`, every company | 1.1 MB |
+
+Also: `infericons/gateways`, `/neoclouds`, `/hyperscalers`, `/gpu-providers`
+and `/gpu-companies`. Each set exports `ids`, the ids that it can draw.
+
+Sizes are JavaScript only. A set also has raster logos, as separate WebP files
+of about 2 KB each. Vite puts files below 4 KB into the JavaScript: set
+`build.assetsInlineLimit` to `0` to keep them out.
+
 ### SwiftUI
 
 In `Package.swift`:
@@ -178,7 +200,7 @@ Change the sources or the scripts, not those files.
 |---|---|
 | `npm run fetch` | downloads the site icon of each company that has none; `-- --refresh` reads the public directories again |
 | `npm run collect` | copies the artwork and writes `catalog/catalog.json` |
-| `npm run build` | writes both packages and compiles the React one |
+| `npm run build` | writes both packages and compiles the React one; needs `cwebp` (`brew install webp`) |
 | `npm run check` | renders every icon and checks the catalog |
 | `npm run preview` | writes the gallery |
 | `npm run brand` | draws the [brand kit](brand/README.md), icons and social image again |

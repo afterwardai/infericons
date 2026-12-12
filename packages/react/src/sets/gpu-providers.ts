@@ -1,0 +1,271 @@
+// Generated.
+import type { ReactElement } from 'react'
+import type { IconProps } from '../createIcon.js'
+import { createLogo } from '../createLogo.js'
+import { AiPowerGrid } from '../icons/AiPowerGrid.js'
+import { AkamaiColor } from '../icons/AkamaiColor.js'
+import { Ambient } from '../icons/Ambient.js'
+import { CivoColor } from '../icons/CivoColor.js'
+import { Coreweave } from '../icons/Coreweave.js'
+import { CrusoeColor } from '../icons/CrusoeColor.js'
+import { Digitalocean } from '../icons/Digitalocean.js'
+import { Evroc } from '../icons/Evroc.js'
+import { ExoscaleColor } from '../icons/ExoscaleColor.js'
+import { FlyIoColor } from '../icons/FlyIoColor.js'
+import { Fortytwo } from '../icons/Fortytwo.js'
+import { GcoreColor } from '../icons/GcoreColor.js'
+import { Gmicloud } from '../icons/Gmicloud.js'
+import { HetznerColor } from '../icons/HetznerColor.js'
+import { Humain } from '../icons/Humain.js'
+import { HyperbolicColor } from '../icons/HyperbolicColor.js'
+import { InfomaniakColor } from '../icons/InfomaniakColor.js'
+import { Ionet } from '../icons/Ionet.js'
+import { Lambda } from '../icons/Lambda.js'
+import { Lyceum } from '../icons/Lyceum.js'
+import { NearaiColor } from '../icons/NearaiColor.js'
+import { Nebius } from '../icons/Nebius.js'
+import { NovitaAi } from '../icons/NovitaAi.js'
+import { NutanixColor } from '../icons/NutanixColor.js'
+import { OvhcloudColor } from '../icons/OvhcloudColor.js'
+import { PaperspaceColor } from '../icons/PaperspaceColor.js'
+import { PrimeIntellect } from '../icons/PrimeIntellect.js'
+import { Runcrate } from '../icons/Runcrate.js'
+import { Salad } from '../icons/Salad.js'
+import { SarvamAi } from '../icons/SarvamAi.js'
+import { ScalewayColor } from '../icons/ScalewayColor.js'
+import { StackitColor } from '../icons/StackitColor.js'
+import { TargonColor } from '../icons/TargonColor.js'
+import { TogetherColor } from '../icons/TogetherColor.js'
+import { UpcloudColor } from '../icons/UpcloudColor.js'
+import { Verda } from '../icons/Verda.js'
+import { VultrColor } from '../icons/VultrColor.js'
+import { Zerogpu } from '../icons/Zerogpu.js'
+
+const icons: Record<string, (props: IconProps) => ReactElement> = {
+  "ai-power-grid": AiPowerGrid,
+  "akamai": AkamaiColor,
+  "ambient": Ambient,
+  "civo": CivoColor,
+  "coreweave": Coreweave,
+  "crusoe": CrusoeColor,
+  "digitalocean": Digitalocean,
+  "evroc": Evroc,
+  "exoscale": ExoscaleColor,
+  "fly-io": FlyIoColor,
+  "fortytwo": Fortytwo,
+  "gcore": GcoreColor,
+  "gmicloud": Gmicloud,
+  "hetzner": HetznerColor,
+  "humain": Humain,
+  "hyperbolic": HyperbolicColor,
+  "infomaniak": InfomaniakColor,
+  "ionet": Ionet,
+  "lambda": Lambda,
+  "lyceum": Lyceum,
+  "nearai": NearaiColor,
+  "nebius": Nebius,
+  "novita-ai": NovitaAi,
+  "nutanix": NutanixColor,
+  "ovhcloud": OvhcloudColor,
+  "paperspace": PaperspaceColor,
+  "prime-intellect": PrimeIntellect,
+  "runcrate": Runcrate,
+  "salad": Salad,
+  "sarvam-ai": SarvamAi,
+  "scaleway": ScalewayColor,
+  "stackit": StackitColor,
+  "targon": TargonColor,
+  "together": TogetherColor,
+  "upcloud": UpcloudColor,
+  "verda": Verda,
+  "vultr": VultrColor,
+  "zerogpu": Zerogpu,
+}
+const brandOf: Record<string, string> = {"ai-power-grid":"ai-power-grid","akamai":"akamai","ambient":"ambient","civo":"civo","coreweave":"coreweave","crusoe":"crusoe","digitalocean":"digitalocean","evroc":"evroc","exoscale":"exoscale","fly-io":"fly-io","fortytwo":"fortytwo","gcore":"gcore","gmi-cloud":"gmicloud","hetzner":"hetzner","humain":"humain","hyperbolic":"hyperbolic","infomaniak":"infomaniak","io-net":"ionet","lambda":"lambda","lyceum":"lyceum","near-ai":"nearai","nebius":"nebius","novita-ai":"novita-ai","nutanix":"nutanix","ovhcloud":"ovhcloud","paperspace":"paperspace","prime-intellect":"prime-intellect","runcrate":"runcrate","salad":"salad","sarvam-ai":"sarvam-ai","scaleway":"scaleway","stackit":"stackit","targon":"targon","together-ai":"together","upcloud":"upcloud","verda":"verda","vultr":"vultr","zerogpu":"zerogpu"}
+const images: Record<string, string> = {
+  "0g": new URL('../../assets/directory/0g.webp', import.meta.url).href,
+  "acecloud": new URL('../../assets/directory/acecloud.webp', import.meta.url).href,
+  "aethir": new URL('../../assets/directory/aethir.webp', import.meta.url).href,
+  "aioz-network": new URL('../../assets/directory/aioz-network.webp', import.meta.url).href,
+  "airtrunk": new URL('../../assets/directory/airtrunk.webp', import.meta.url).href,
+  "akash-network": new URL('../../assets/directory/akash-network.webp', import.meta.url).href,
+  "allora": new URL('../../assets/directory/allora.webp', import.meta.url).href,
+  "antseed": new URL('../../assets/directory/antseed.webp', import.meta.url).href,
+  "applied-digital": new URL('../../assets/directory/applied-digital.webp', import.meta.url).href,
+  "aruba": new URL('../../assets/directory/aruba.webp', import.meta.url).href,
+  "arweave-ao": new URL('../../assets/directory/arweave-ao.webp', import.meta.url).href,
+  "atoma-network": new URL('../../assets/directory/atoma-network.webp', import.meta.url).href,
+  "bell-canada-ai-fabric": new URL('../../assets/directory/bell-canada-ai-fabric.webp', import.meta.url).href,
+  "bitdeer": new URL('../../assets/directory/bitdeer.webp', import.meta.url).href,
+  "bittensor": new URL('../../assets/directory/bittensor.webp', import.meta.url).href,
+  "biznet-gio": new URL('../../assets/directory/biznet-gio.webp', import.meta.url).href,
+  "brev": new URL('../../assets/directory/brev.webp', import.meta.url).href,
+  "cassava-technologies": new URL('../../assets/directory/cassava-technologies.webp', import.meta.url).href,
+  "cherry-servers": new URL('../../assets/directory/cherry-servers.webp', import.meta.url).href,
+  "cipher-mining": new URL('../../assets/directory/cipher-mining.webp', import.meta.url).href,
+  "cirrascale": new URL('../../assets/directory/cirrascale.webp', import.meta.url).href,
+  "claro-brasil": new URL('../../assets/directory/claro-brasil.webp', import.meta.url).href,
+  "cleura": new URL('../../assets/directory/cleura.webp', import.meta.url).href,
+  "clore-ai": new URL('../../assets/directory/clore-ai.webp', import.meta.url).href,
+  "cloud-and-heat": new URL('../../assets/directory/cloud-and-heat.webp', import.meta.url).href,
+  "cloud-ru": new URL('../../assets/directory/cloud-ru.webp', import.meta.url).href,
+  "compute-exchange": new URL('../../assets/directory/compute-exchange.webp', import.meta.url).href,
+  "core-scientific": new URL('../../assets/directory/core-scientific.webp', import.meta.url).href,
+  "core42": new URL('../../assets/directory/core42.webp', import.meta.url).href,
+  "cortensor": new URL('../../assets/directory/cortensor.webp', import.meta.url).href,
+  "ctrls": new URL('../../assets/directory/ctrls.webp', import.meta.url).href,
+  "cudo-compute": new URL('../../assets/directory/cudo-compute.webp', import.meta.url).href,
+  "darkbloom": new URL('../../assets/directory/darkbloom.webp', import.meta.url).href,
+  "dayone": new URL('../../assets/directory/dayone.webp', import.meta.url).href,
+  "deapi": new URL('../../assets/directory/deapi.webp', import.meta.url).href,
+  "denvr-dataworks": new URL('../../assets/directory/denvr-dataworks.webp', import.meta.url).href,
+  "dgrid": new URL('../../assets/directory/dgrid.webp', import.meta.url).href,
+  "e2e-networks": new URL('../../assets/directory/e2e-networks.webp', import.meta.url).href,
+  "elastx": new URL('../../assets/directory/elastx.webp', import.meta.url).href,
+  "exabits": new URL('../../assets/directory/exabits.webp', import.meta.url).href,
+  "fetch-ai": new URL('../../assets/directory/fetch-ai.webp', import.meta.url).href,
+  "firmus": new URL('../../assets/directory/firmus.webp', import.meta.url).href,
+  "fluence": new URL('../../assets/directory/fluence.webp', import.meta.url).href,
+  "fluidstack": new URL('../../assets/directory/fluidstack.webp', import.meta.url).href,
+  "flux": new URL('../../assets/directory/flux.webp', import.meta.url).href,
+  "foundry": new URL('../../assets/directory/foundry.webp', import.meta.url).href,
+  "fpt-smart-cloud": new URL('../../assets/directory/fpt-smart-cloud.webp', import.meta.url).href,
+  "fujitsu": new URL('../../assets/directory/fujitsu.webp', import.meta.url).href,
+  "gaia": new URL('../../assets/directory/gaia.webp', import.meta.url).href,
+  "galaxy-digital": new URL('../../assets/directory/galaxy-digital.webp', import.meta.url).href,
+  "genesis-cloud": new URL('../../assets/directory/genesis-cloud.webp', import.meta.url).href,
+  "gensyn": new URL('../../assets/directory/gensyn.webp', import.meta.url).href,
+  "gmo-internet-group": new URL('../../assets/directory/gmo-internet-group.webp', import.meta.url).href,
+  "golem-network": new URL('../../assets/directory/golem-network.webp', import.meta.url).href,
+  "gonka": new URL('../../assets/directory/gonka.webp', import.meta.url).href,
+  "grass": new URL('../../assets/directory/grass.webp', import.meta.url).href,
+  "gridscale": new URL('../../assets/directory/gridscale.webp', import.meta.url).href,
+  "heurist": new URL('../../assets/directory/heurist.webp', import.meta.url).href,
+  "highreso": new URL('../../assets/directory/highreso.webp', import.meta.url).href,
+  "hive-digital": new URL('../../assets/directory/hive-digital.webp', import.meta.url).href,
+  "hivelocity": new URL('../../assets/directory/hivelocity.webp', import.meta.url).href,
+  "hivenet": new URL('../../assets/directory/hivenet.webp', import.meta.url).href,
+  "hut-8": new URL('../../assets/directory/hut-8.webp', import.meta.url).href,
+  "hydra-host": new URL('../../assets/directory/hydra-host.webp', import.meta.url).href,
+  "hyperstack": new URL('../../assets/directory/hyperstack.webp', import.meta.url).href,
+  "hypertec": new URL('../../assets/directory/hypertec.webp', import.meta.url).href,
+  "iexec": new URL('../../assets/directory/iexec.webp', import.meta.url).href,
+  "iij": new URL('../../assets/directory/iij.webp', import.meta.url).href,
+  "inference-labs": new URL('../../assets/directory/inference-labs.webp', import.meta.url).href,
+  "internet-computer": new URL('../../assets/directory/internet-computer.webp', import.meta.url).href,
+  "ionos": new URL('../../assets/directory/ionos.webp', import.meta.url).href,
+  "iren": new URL('../../assets/directory/iren.webp', import.meta.url).href,
+  "jarvislabs": new URL('../../assets/directory/jarvislabs.webp', import.meta.url).href,
+  "jio-platforms": new URL('../../assets/directory/jio-platforms.webp', import.meta.url).href,
+  "kakao-cloud": new URL('../../assets/directory/kakao-cloud.webp', import.meta.url).href,
+  "kddi": new URL('../../assets/directory/kddi.webp', import.meta.url).href,
+  "khazna-data-centers": new URL('../../assets/directory/khazna-data-centers.webp', import.meta.url).href,
+  "kielo": new URL('../../assets/directory/kielo.webp', import.meta.url).href,
+  "kite-ai": new URL('../../assets/directory/kite-ai.webp', import.meta.url).href,
+  "krutrim": new URL('../../assets/directory/krutrim.webp', import.meta.url).href,
+  "kt": new URL('../../assets/directory/kt.webp', import.meta.url).href,
+  "latitude-sh": new URL('../../assets/directory/latitude-sh.webp', import.meta.url).href,
+  "leaseweb": new URL('../../assets/directory/leaseweb.webp', import.meta.url).href,
+  "lexora": new URL('../../assets/directory/lexora.webp', import.meta.url).href,
+  "lg-cns": new URL('../../assets/directory/lg-cns.webp', import.meta.url).href,
+  "lightning-ai": new URL('../../assets/directory/lightning-ai.webp', import.meta.url).href,
+  "lilypad": new URL('../../assets/directory/lilypad.webp', import.meta.url).href,
+  "lintasarta": new URL('../../assets/directory/lintasarta.webp', import.meta.url).href,
+  "liquid-web": new URL('../../assets/directory/liquid-web.webp', import.meta.url).href,
+  "lium": new URL('../../assets/directory/lium.webp', import.meta.url).href,
+  "livepeer": new URL('../../assets/directory/livepeer.webp', import.meta.url).href,
+  "llmule": new URL('../../assets/directory/llmule.webp', import.meta.url).href,
+  "locaweb": new URL('../../assets/directory/locaweb.webp', import.meta.url).href,
+  "massed-compute": new URL('../../assets/directory/massed-compute.webp', import.meta.url).href,
+  "mithril": new URL('../../assets/directory/mithril.webp', import.meta.url).href,
+  "myai": new URL('../../assets/directory/myai.webp', import.meta.url).href,
+  "naver-cloud": new URL('../../assets/directory/naver-cloud.webp', import.meta.url).href,
+  "nebul": new URL('../../assets/directory/nebul.webp', import.meta.url).href,
+  "nesa": new URL('../../assets/directory/nesa.webp', import.meta.url).href,
+  "nextdc": new URL('../../assets/directory/nextdc.webp', import.meta.url).href,
+  "neysa": new URL('../../assets/directory/neysa.webp', import.meta.url).href,
+  "nhn-cloud": new URL('../../assets/directory/nhn-cloud.webp', import.meta.url).href,
+  "nillion": new URL('../../assets/directory/nillion.webp', import.meta.url).href,
+  "nodeshift": new URL('../../assets/directory/nodeshift.webp', import.meta.url).href,
+  "northflank": new URL('../../assets/directory/northflank.webp', import.meta.url).href,
+  "nosana": new URL('../../assets/directory/nosana.webp', import.meta.url).href,
+  "nscale": new URL('../../assets/directory/nscale.webp', import.meta.url).href,
+  "nxtra": new URL('../../assets/directory/nxtra.webp', import.meta.url).href,
+  "oblivus": new URL('../../assets/directory/oblivus.webp', import.meta.url).href,
+  "ocean-network": new URL('../../assets/directory/ocean-network.webp', import.meta.url).href,
+  "ocean-protocol": new URL('../../assets/directory/ocean-protocol.webp', import.meta.url).href,
+  "ooredoo": new URL('../../assets/directory/ooredoo.webp', import.meta.url).href,
+  "open-telekom-cloud": new URL('../../assets/directory/open-telekom-cloud.webp', import.meta.url).href,
+  "opengradient": new URL('../../assets/directory/opengradient.webp', import.meta.url).href,
+  "orange-business": new URL('../../assets/directory/orange-business.webp', import.meta.url).href,
+  "orchid-genai": new URL('../../assets/directory/orchid-genai.webp', import.meta.url).href,
+  "ori": new URL('../../assets/directory/ori.webp', import.meta.url).href,
+  "ornn": new URL('../../assets/directory/ornn.webp', import.meta.url).href,
+  "outscale": new URL('../../assets/directory/outscale.webp', import.meta.url).href,
+  "packet-ai": new URL('../../assets/directory/packet-ai.webp', import.meta.url).href,
+  "phoenixnap": new URL('../../assets/directory/phoenixnap.webp', import.meta.url).href,
+  "pipe-network": new URL('../../assets/directory/pipe-network.webp', import.meta.url).href,
+  "pluralis-research": new URL('../../assets/directory/pluralis-research.webp', import.meta.url).href,
+  "proact-it": new URL('../../assets/directory/proact-it.webp', import.meta.url).href,
+  "qumulusai": new URL('../../assets/directory/qumulusai.webp', import.meta.url).href,
+  "rackspace": new URL('../../assets/directory/rackspace.webp', import.meta.url).href,
+  "rafay": new URL('../../assets/directory/rafay.webp', import.meta.url).href,
+  "render-network": new URL('../../assets/directory/render-network.webp', import.meta.url).href,
+  "ritual": new URL('../../assets/directory/ritual.webp', import.meta.url).href,
+  "runpod": new URL('../../assets/directory/runpod.webp', import.meta.url).href,
+  "safespring": new URL('../../assets/directory/safespring.webp', import.meta.url).href,
+  "sahara-ai": new URL('../../assets/directory/sahara-ai.webp', import.meta.url).href,
+  "sakura-internet": new URL('../../assets/directory/sakura-internet.webp', import.meta.url).href,
+  "samsung-sds": new URL('../../assets/directory/samsung-sds.webp', import.meta.url).href,
+  "saturn-cloud": new URL('../../assets/directory/saturn-cloud.webp', import.meta.url).href,
+  "scala-data-centers": new URL('../../assets/directory/scala-data-centers.webp', import.meta.url).href,
+  "seeweb": new URL('../../assets/directory/seeweb.webp', import.meta.url).href,
+  "selectel": new URL('../../assets/directory/selectel.webp', import.meta.url).href,
+  "sentient": new URL('../../assets/directory/sentient.webp', import.meta.url).href,
+  "sesterce": new URL('../../assets/directory/sesterce.webp', import.meta.url).href,
+  "sf-compute": new URL('../../assets/directory/sf-compute.webp', import.meta.url).href,
+  "shadeform": new URL('../../assets/directory/shadeform.webp', import.meta.url).href,
+  "shareai": new URL('../../assets/directory/shareai.webp', import.meta.url).href,
+  "sharon-ai": new URL('../../assets/directory/sharon-ai.webp', import.meta.url).href,
+  "sify": new URL('../../assets/directory/sify.webp', import.meta.url).href,
+  "singtel": new URL('../../assets/directory/singtel.webp', import.meta.url).href,
+  "singularitynet": new URL('../../assets/directory/singularitynet.webp', import.meta.url).href,
+  "sk-broadband": new URL('../../assets/directory/sk-broadband.webp', import.meta.url).href,
+  "sk-telecom": new URL('../../assets/directory/sk-telecom.webp', import.meta.url).href,
+  "softbank-corp": new URL('../../assets/directory/softbank-corp.webp', import.meta.url).href,
+  "soluna": new URL('../../assets/directory/soluna.webp', import.meta.url).href,
+  "spheron": new URL('../../assets/directory/spheron.webp', import.meta.url).href,
+  "stc": new URL('../../assets/directory/stc.webp', import.meta.url).href,
+  "sustainable-metal-cloud": new URL('../../assets/directory/sustainable-metal-cloud.webp', import.meta.url).href,
+  "swan-chain": new URL('../../assets/directory/swan-chain.webp', import.meta.url).href,
+  "swisscom": new URL('../../assets/directory/swisscom.webp', import.meta.url).href,
+  "t-systems": new URL('../../assets/directory/t-systems.webp', import.meta.url).href,
+  "tata-communications": new URL('../../assets/directory/tata-communications.webp', import.meta.url).href,
+  "telkom-indonesia": new URL('../../assets/directory/telkom-indonesia.webp', import.meta.url).href,
+  "tensordock": new URL('../../assets/directory/tensordock.webp', import.meta.url).href,
+  "tensorwave": new URL('../../assets/directory/tensorwave.webp', import.meta.url).href,
+  "teraco": new URL('../../assets/directory/teraco.webp', import.meta.url).href,
+  "terawulf": new URL('../../assets/directory/terawulf.webp', import.meta.url).href,
+  "theta-edgecloud": new URL('../../assets/directory/theta-edgecloud.webp', import.meta.url).href,
+  "thinkon": new URL('../../assets/directory/thinkon.webp', import.meta.url).href,
+  "thunder-compute": new URL('../../assets/directory/thunder-compute.webp', import.meta.url).href,
+  "true-idc": new URL('../../assets/directory/true-idc.webp', import.meta.url).href,
+  "ubicloud": new URL('../../assets/directory/ubicloud.webp', import.meta.url).href,
+  "vana": new URL('../../assets/directory/vana.webp', import.meta.url).href,
+  "vast-ai": new URL('../../assets/directory/vast-ai.webp', import.meta.url).href,
+  "vessl-ai": new URL('../../assets/directory/vessl-ai.webp', import.meta.url).href,
+  "vk-cloud": new URL('../../assets/directory/vk-cloud.webp', import.meta.url).href,
+  "vng-cloud": new URL('../../assets/directory/vng-cloud.webp', import.meta.url).href,
+  "voltage-park": new URL('../../assets/directory/voltage-park.webp', import.meta.url).href,
+  "whitefiber": new URL('../../assets/directory/whitefiber.webp', import.meta.url).href,
+  "yandex-cloud": new URL('../../assets/directory/yandex-cloud.webp', import.meta.url).href,
+  "yotta": new URL('../../assets/directory/yotta.webp', import.meta.url).href,
+  "zenlayer": new URL('../../assets/directory/zenlayer.webp', import.meta.url).href,
+}
+
+export const ids: readonly string[] = ["0g","acecloud","aethir","ai-power-grid","aioz-network","airtrunk","akamai","akash-network","allora","ambient","antseed","applied-digital","aruba","arweave-ao","atoma-network","bell-canada-ai-fabric","bitdeer","bittensor","biznet-gio","brev","cassava-technologies","cherry-servers","cipher-mining","cirrascale","civo","claro-brasil","cleura","clore-ai","cloud-and-heat","cloud-ru","compute-exchange","core-scientific","core42","coreweave","cortensor","crusoe","ctrls","cudo-compute","darkbloom","dayone","deapi","denvr-dataworks","dgrid","digitalocean","e2e-networks","elastx","evroc","exabits","exoscale","fetch-ai","firmus","fluence","fluidstack","flux","fly-io","fortytwo","foundry","fpt-smart-cloud","fujitsu","gaia","galaxy-digital","gcore","genesis-cloud","gensyn","gmi-cloud","gmo-internet-group","golem-network","gonka","grass","gridscale","hetzner","heurist","highreso","hive-digital","hivelocity","hivenet","humain","hut-8","hydra-host","hyperbolic","hyperstack","hypertec","iexec","iij","inference-labs","infomaniak","internet-computer","io-net","ionos","iren","jarvislabs","jio-platforms","kakao-cloud","kddi","khazna-data-centers","kielo","kite-ai","krutrim","kt","lambda","latitude-sh","leaseweb","lexora","lg-cns","lightning-ai","lilypad","lintasarta","liquid-web","lium","livepeer","llmule","locaweb","lyceum","massed-compute","mithril","myai","naver-cloud","near-ai","nebius","nebul","nesa","nextdc","neysa","nhn-cloud","nillion","nodeshift","northflank","nosana","novita-ai","nscale","nutanix","nxtra","oblivus","ocean-network","ocean-protocol","ooredoo","open-telekom-cloud","opengradient","orange-business","orchid-genai","ori","ornn","outscale","ovhcloud","packet-ai","paperspace","phoenixnap","pipe-network","pluralis-research","prime-intellect","proact-it","qumulusai","rackspace","rafay","render-network","ritual","runcrate","runpod","safespring","sahara-ai","sakura-internet","salad","samsung-sds","sarvam-ai","saturn-cloud","scala-data-centers","scaleway","seeweb","selectel","sentient","sesterce","sf-compute","shadeform","shareai","sharon-ai","sify","singtel","singularitynet","sk-broadband","sk-telecom","softbank-corp","soluna","spheron","stackit","stc","sustainable-metal-cloud","swan-chain","swisscom","t-systems","targon","tata-communications","telkom-indonesia","tensordock","tensorwave","teraco","terawulf","theta-edgecloud","thinkon","thunder-compute","together-ai","true-idc","ubicloud","upcloud","vana","vast-ai","verda","vessl-ai","vk-cloud","vng-cloud","voltage-park","vultr","whitefiber","yandex-cloud","yotta","zenlayer","zerogpu"]
+
+export const GpuProviderLogo = /* @__PURE__ */ createLogo(
+  (id) => icons[brandOf[id] ?? ''],
+  (id) => images[id],
+)

@@ -16,11 +16,18 @@ let results = []
 let shown = 0
 let open = null // { entry, variant }
 
+// The smallest entry point that holds this company's logo.
+const SETS = { lab: ['labs', 'LabLogo'], 'inference-provider': ['providers', 'ProviderLogo'], gateway: ['gateways', 'GatewayLogo'], neocloud: ['neoclouds', 'NeocloudLogo'], hyperscaler: ['hyperscalers', 'HyperscalerLogo'], 'gpu-provider': ['gpu-providers', 'GpuProviderLogo'], 'gpu-company': ['gpu-companies', 'GpuCompanyLogo'], sandbox: ['sandboxes', 'SandboxLogo'] }
+const reactLogo = (e) => {
+  const [path, name] = SETS[e.category] ?? ['logo', 'CompanyLogo']
+  return `import { ${name} } from 'infericons/${path}'\n\n<${name} id="${e.company}" size={32} />`
+}
+
 // The variants of one entry. A raster site icon is one more variant.
 const variantsOf = (e) => [
   ...e.keys.map((key) => ({ key, id: key.split('/')[1], ...art[key] })),
   ...(e.logo
-    ? [{ id: 'site', plate: 'on-light', src: `../assets/${e.logo}`, html: `<img loading="lazy" alt="" src="../assets/${esc(e.logo)}">`, react: `import { CompanyLogo } from 'infericons/logo'\n\n<CompanyLogo id="${e.company}" size={32} />`, swift: `import InfericonsDirectory\n\nCompanyLogo("${e.company}", size: 32)` }]
+    ? [{ id: 'site', plate: 'on-light', src: `../assets/${e.logo}`, html: `<img loading="lazy" alt="" src="../assets/${esc(e.logo)}">`, react: reactLogo(e), swift: `import InfericonsDirectory\n\nCompanyLogo("${e.company}", size: 32)` }]
     : []),
 ]
 

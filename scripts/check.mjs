@@ -1,10 +1,10 @@
 // Renders every React icon and checks that the catalog points at files that
 // exist.
 import assert from 'node:assert/strict'
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { brandForModel, brands, categories, companiesIn, gpus, modelFamilies, organizations } from '../packages/react/dist/catalog.js'
+import { brandForModel, brands, categories, companiesIn, gpus, models as allModels, modelFamilies, organizations } from '../packages/react/dist/catalog.js'
 import { directoryLogos } from '../packages/react/dist/directory.js'
 import { CompanyLogo } from '../packages/react/dist/logo.js'
 import { icons } from '../packages/react/dist/registry.js'
@@ -24,6 +24,21 @@ for (const family of modelFamilies) if (family.brand) assert.ok(brands[family.br
 for (const o of organizations) {
   if (o.brand || directoryLogos[o.id]) assert.ok(renderToStaticMarkup(createElement(CompanyLogo, { id: o.id })), o.id)
 }
+// Without this flag, one imported icon pulls in all of them.
+const reactPackage = JSON.parse(readFileSync(new URL('../packages/react/package.json', import.meta.url), 'utf8'))
+assert.equal(reactPackage.sideEffects, false)
+
+const { exports } = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
+for (const [path, { default: file }] of Object.entries(exports)) {
+  if (!file.includes('/sets/') || path === './glyphs') continue
+  const set = await import(new URL(`../${file}`, import.meta.url))
+  const [name] = Object.keys(set).filter((k) => k.endsWith('Logo'))
+  assert.ok(set.ids.length, path)
+  for (const id of set.ids) assert.ok(renderToStaticMarkup(createElement(set[name], { id })), `${path}: ${id}`)
+}
+const models = await import('../packages/react/dist/sets/models.js')
+for (const m of allModels) assert.equal(models.brandForModel(m.id), brandForModel(m.id), m.id)
+
 assert.equal(brandForModel('claude-sonnet-5-5'), 'claude')
 assert.equal(brandForModel('meta-llama/llama-9'), 'llama')
 assert.equal(brandForModel('no-such-thing'), null)

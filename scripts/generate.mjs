@@ -1,4 +1,6 @@
 // Writes the React and Swift packages from catalog/catalog.json and assets/.
+// Needs `cwebp` (brew install webp) for the small logos of the React package.
+import { execFileSync } from 'node:child_process'
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, extname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -13,7 +15,7 @@ const reactAssets = join(root, 'packages/react/assets')
 const swift = join(root, 'swift/Sources')
 const xc = join(swift, 'Infericons/Resources/Icons.xcassets')
 const swiftDirectory = join(swift, 'InfericonsDirectory/Resources')
-for (const d of [join(reactSrc, 'icons'), reactAssets, xc, swiftDirectory, join(swift, 'Infericons/Generated')]) {
+for (const d of [join(reactSrc, 'icons'), join(reactSrc, 'sets'), reactAssets, xc, swiftDirectory, join(swift, 'Infericons/Generated')]) {
   rmSync(d, { recursive: true, force: true })
   mkdirSync(d, { recursive: true })
 }
@@ -142,13 +144,13 @@ export interface Project { id: string; name: string; organization: string; githu
 export interface Gpu { id: string; name: string; vendor: string; brand: string | null }
 export interface Model { id: string; modality: string; brand: string | null }
 ${Object.entries({ brands: 'Record<string, Brand>', creators: 'Record<string, { name: string; brand: string | null }>', families: 'Record<string, string | null>', organizations: 'Organization[]', projects: 'Project[]', gpus: 'Gpu[]', models: 'Model[]', categories: 'Record<Category, string>', modelFamilies: 'ModelFamily[]' })
-  .map(([k, t]) => `export const ${k}: ${t} = JSON.parse(${json(json(data[k]))})`)
+  .map(([k, t]) => `export const ${k}: ${t} = /* @__PURE__ */ JSON.parse(${json(json(data[k]))})`)
   .join('\n')}
 
 export const companiesIn = (category: Category): Organization[] =>
   organizations.filter((o) => o.categories.includes(category))
 
-const byModel = new Map(models.map((m) => [m.id.toLowerCase(), m.brand]))
+const byModel = /* @__PURE__ */ new Map(/* @__PURE__ */ models.map((m) => [m.id.toLowerCase(), m.brand]))
 
 /** The brand id for a model name such as \`claude-sonnet-5-5\` or \`meta-llama/llama-4\`. */
 export function brandForModel(model: string): string | null {
@@ -163,15 +165,18 @@ export function brandForModel(model: string): string | null {
 )
 
 const logos = catalog.organizations.filter((o) => o.logo)
+const webp = (o) => o.logo.replace(/\.\w+$/, '.webp')
 for (const o of logos) {
-  cpSync(join(assets, o.logo), join(reactAssets, o.logo))
+  // 128 px WebP is sharp up to 64 px on a 2x screen, at about a sixth of the bytes.
+  mkdirSync(join(reactAssets, 'directory'), { recursive: true })
+  execFileSync('cwebp', ['-quiet', '-q', '85', '-resize', '128', '0', join(assets, o.logo), '-o', join(reactAssets, webp(o))])
   cpSync(join(assets, o.logo), join(swiftDirectory, o.logo.replace('directory/', '')), { recursive: true })
 }
 write(
   join(reactSrc, 'directory.ts'),
   `// Generated. Raster logos of the Data Hub directory, one URL per organization.
 export const directoryLogos: Record<string, string> = {
-${logos.map((o) => `  ${json(o.id)}: new URL('../assets/${o.logo}', import.meta.url).href,`).join('\n')}
+${logos.map((o) => `  ${json(o.id)}: new URL('../assets/${webp(o)}', import.meta.url).href,`).join('\n')}
 }
 `,
 )
@@ -179,35 +184,127 @@ ${logos.map((o) => `  ${json(o.id)}: new URL('../assets/${o.logo}', import.meta.
 // --- Swift asset catalog ---
 write(
   join(reactSrc, 'logo.ts'),
-  `// Imports every icon and logo URL.
-import { createElement, type ReactElement } from 'react'
+  `// Imports every icon and logo URL. A set such as 'infericons/providers' is smaller.
 import { organizations } from './catalog.js'
-import type { IconProps } from './createIcon.js'
+import { createLogo } from './createLogo.js'
 import { directoryLogos } from './directory.js'
 import { findIcon } from './registry.js'
 
-const brandOf = new Map(organizations.map((o) => [o.id, o.brand]))
+const brandOf = /* @__PURE__ */ new Map(/* @__PURE__ */ organizations.map((o) => [o.id, o.brand]))
 
-/** The vector mark of a company when there is one, else its raster logo. */
-export function CompanyLogo({ id, size = '1em', title, ...props }: IconProps & { id: string }): ReactElement | null {
-  const brand = brandOf.get(id)
-  const Icon = brand ? findIcon(brand) : null
-  if (Icon) return createElement(Icon, { size, title, ...props })
-  const src = directoryLogos[id]
-  if (!src) return null
-  const { className, style } = props
-  return createElement('img', {
-    src,
-    alt: title ?? '',
-    height: size,
-    width: size,
-    className,
-    style: { objectFit: 'contain', ...style },
-  })
-}
+export const CompanyLogo = /* @__PURE__ */ createLogo(
+  (id) => {
+    const brand = brandOf.get(id)
+    return brand ? findIcon(brand) : null
+  },
+  (id) => directoryLogos[id],
+)
 `,
 )
 
+// --- one entry point per set, holding only that set's artwork ---
+const nameOf = new Map(registry.map((r) => [r.key, r.name]))
+const bestIcon = (brand) => nameOf.get(`${brand}/color`) ?? nameOf.get(`${brand}/mono`)
+const iconTable = (brandIds) => {
+  const used = [...new Set(brandIds)].filter(bestIcon).sort()
+  return {
+    imports: used.map((b) => `import { ${bestIcon(b)} } from '../icons/${bestIcon(b)}.js'`).join('\n'),
+    table: `const icons: Record<string, (props: IconProps) => ReactElement> = {\n${used.map((b) => `  ${json(b)}: ${bestIcon(b)},`).join('\n')}\n}`,
+  }
+}
+const SET_HEADER = `// Generated.
+import type { ReactElement } from 'react'
+import type { IconProps } from '../createIcon.js'
+import { createLogo } from '../createLogo.js'`
+const writeSet = (file, component, entries) => {
+  const brandIds = entries.map((e) => e.brand).filter(Boolean)
+  const { imports, table } = iconTable(brandIds)
+  const brandById = Object.fromEntries(entries.filter((e) => e.brand && bestIcon(e.brand)).map((e) => [e.id, e.brand]))
+  const raster = entries.filter((e) => e.logo && !brandById[e.id])
+  write(
+    join(reactSrc, `sets/${file}.ts`),
+    `${SET_HEADER}
+${imports}
+
+${table}
+const brandOf: Record<string, string> = ${json(brandById)}
+const images: Record<string, string> = {
+${raster.map((o) => `  ${json(o.id)}: new URL('../../assets/${webp(o)}', import.meta.url).href,`).join('\n')}
+}
+
+export const ids: readonly string[] = ${json(entries.filter((e) => brandById[e.id] || e.logo).map((e) => e.id))}
+
+export const ${component} = /* @__PURE__ */ createLogo(
+  (id) => icons[brandOf[id] ?? ''],
+  (id) => images[id],
+)
+`,
+  )
+}
+
+const SETS = {
+  lab: ['labs', 'LabLogo'],
+  'inference-provider': ['providers', 'ProviderLogo'],
+  gateway: ['gateways', 'GatewayLogo'],
+  neocloud: ['neoclouds', 'NeocloudLogo'],
+  hyperscaler: ['hyperscalers', 'HyperscalerLogo'],
+  'gpu-provider': ['gpu-providers', 'GpuProviderLogo'],
+  'gpu-company': ['gpu-companies', 'GpuCompanyLogo'],
+  sandbox: ['sandboxes', 'SandboxLogo'],
+}
+for (const category of Object.keys(catalog.categories)) {
+  if (!SETS[category]) throw new Error(`no entry point for category ${category}`)
+  writeSet(...SETS[category], catalog.organizations.filter((o) => o.categories.includes(category)))
+}
+writeSet('gpus', 'GpuLogo', catalog.gpus)
+
+// Models resolve by name the same way brandForModel does, without the catalog.
+const families = catalog.families
+const creators = Object.fromEntries(Object.entries(catalog.creators).filter(([, c]) => c.brand).map(([id, c]) => [id, c.brand]))
+const byFamily = Object.fromEntries(catalog.modelFamilies.filter((f) => f.brand).map((f) => [f.id, f.brand]))
+const familyOf = (id) => /^[a-z]+/.exec(id.slice(id.indexOf('/') + 1))?.[0]
+// Only the names that the family or creator rule gets wrong need a row.
+const exceptions = Object.fromEntries(
+  catalog.models
+    .filter((m) => m.brand)
+    .map((m) => [m.id.toLowerCase(), m.brand])
+    .filter(([id, brand]) => brand !== (families[familyOf(id)] || (id.includes('/') ? creators[id.split('/')[0]] : null))),
+)
+{
+  const { imports, table } = iconTable([...Object.values(families), ...Object.values(creators), ...Object.values(byFamily), ...Object.values(exceptions)].filter(Boolean))
+  write(
+    join(reactSrc, 'sets/models.ts'),
+    `${SET_HEADER}
+${imports}
+
+${table}
+const exceptions: Record<string, string> = ${json(exceptions)}
+const byFamily: Record<string, string> = ${json(byFamily)}
+const families: Record<string, string | null> = ${json(families)}
+const creators: Record<string, string> = ${json(creators)}
+
+/** The brand id for a model family or name, such as \`claude\` or \`meta-llama/llama-4\`. */
+export function brandForModel(model: string): string | null {
+  const full = model.trim().toLowerCase()
+  const known = exceptions[full] ?? byFamily[full]
+  if (known) return known
+  const slash = full.indexOf('/')
+  const family = /^[a-z]+/.exec(full.slice(slash + 1))?.[0]
+  return (family && families[family]) || (slash > 0 ? creators[full.slice(0, slash)] : null) || null
+}
+
+export const ids: readonly string[] = ${json(catalog.modelFamilies.filter((f) => f.brand && bestIcon(f.brand)).map((f) => f.id))}
+
+export const ModelLogo = /* @__PURE__ */ createLogo((id) => icons[brandForModel(id) ?? ''])
+`,
+  )
+}
+write(
+  join(reactSrc, 'sets/glyphs.ts'),
+  `// Generated.\n${registry.filter((r) => r.key.startsWith('glyph/')).map((r) => `export { ${r.name} } from '../icons/${r.name}.js'`).join('\n')}\n`,
+)
+
+// --- Swift asset catalog ---
 const info = { author: 'xcode', version: 1 }
 write(join(xc, 'Contents.json'), json({ info }))
 const imageSet = (name, files, properties) =>
