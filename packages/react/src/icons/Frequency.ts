@@ -1,0 +1,3 @@
+import { createIcon } from '../createIcon.js'
+
+export const Frequency = createIcon("Frequency", "0 -2.5 14 14", {"fill":"currentColor"}, "<rect x=\"0\" y=\"4\" width=\"1\" height=\"1\"/>\n  <rect x=\"1\" y=\"3\" width=\"1\" height=\"1\"/>\n  <rect x=\"2\" y=\"2\" width=\"1\" height=\"1\"/>\n  <rect x=\"3\" y=\"1\" width=\"2\" height=\"1\"/>\n  <rect x=\"5\" y=\"2\" width=\"1\" height=\"1\"/>\n  <rect x=\"6\" y=\"3\" width=\"1\" height=\"2\"/>\n  <rect x=\"7\" y=\"4\" width=\"1\" height=\"2\"/>\n  <rect x=\"8\" y=\"6\" width=\"1\" height=\"1\"/>\n  <rect x=\"9\" y=\"7\" width=\"2\" height=\"1\"/>\n  <rect x=\"11\" y=\"6\" width=\"1\" height=\"1\"/>\n  <rect x=\"12\" y=\"5\" width=\"1\" height=\"1\"/>\n  <rect x=\"13\" y=\"4\" width=\"1\" height=\"1\"/>")

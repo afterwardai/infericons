@@ -1,0 +1,3 @@
+import { createIcon } from '../createIcon.js'
+
+export const StandardCompute = createIcon("Standard Compute", "0 0 24 24", {"fill":"none"}, "<rect x=\"2.5\" y=\"2.5\" width=\"19\" height=\"19\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.8\"/>\n  <rect x=\"12.5\" y=\"7\" width=\"5\" height=\"10\" fill=\"currentColor\"/>\n  <rect x=\"6\" y=\"15\" width=\"4.5\" height=\"2\" fill=\"currentColor\"/>")

@@ -1,0 +1,3 @@
+import { createIcon } from '../createIcon.js'
+
+export const Cedarllm = createIcon("CedarLLM", "26 26 448 448", {"fill":"currentColor"}, "<path d=\"M221 33h57v188h43v-95h52v247h-52v-95h-43v189h-57v-189h-43v95h-52v-247h52v95h43z\"/>")

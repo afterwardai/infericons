@@ -1,0 +1,371 @@
+# Companies that each category must hold, as `Name | domain`, and a GitHub
+# organization for a site that has no icon. The Data Hub,
+# models.dev and OpenRouter add more. Add a missing company here, then run
+# `npm run fetch` and `npm run collect`.
+lab:
+  - OpenAI | openai.com
+  - Anthropic | anthropic.com
+  - Google DeepMind | deepmind.google
+  - Meta AI | ai.meta.com
+  - xAI | x.ai
+  - Mistral AI | mistral.ai
+  - DeepSeek | deepseek.com
+  - Qwen | qwen.ai
+  - Moonshot AI | moonshot.ai
+  - Zhipu AI | z.ai
+  - MiniMax | minimax.io
+  - ByteDance Seed | seed.bytedance.com
+  - Tencent Hunyuan | hunyuan.tencent.com
+  - Baidu | baidu.com
+  - StepFun | stepfun.com
+  - 01.AI | 01.ai
+  - Baichuan | baichuan-ai.com
+  - Xiaomi MiMo | mimo.xiaomi.com | XiaomiMiMo
+  - Meituan LongCat | longcat.chat
+  - InclusionAI | inclusion-ai.org
+  - iFlytek Spark | xinghuo.xfyun.cn
+  - SenseTime | sensetime.com | OpenSenseNova
+  - Shanghai AI Laboratory | shlab.org.cn | InternLM
+  - BAAI | baai.ac.cn | FlagOpen
+  - Microsoft AI | microsoft.ai
+  - Amazon Nova | nova.amazon.com
+  - NVIDIA | nvidia.com
+  - Apple | apple.com
+  - IBM Granite | ibm.com
+  - Cohere | cohere.com
+  - AI21 Labs | ai21.com
+  - Reka | reka.ai
+  - Inflection AI | inflection.ai
+  - Liquid AI | liquid.ai
+  - Allen Institute for AI | allenai.org
+  - Nous Research | nousresearch.com
+  - Arcee AI | arcee.ai
+  - Prime Intellect | primeintellect.ai
+  - Thinking Machines Lab | thinkingmachines.ai
+  - Safe Superintelligence | ssi.inc
+  - Reflection AI | reflection.ai
+  - Poolside | poolside.ai
+  - Magic | magic.dev
+  - Inception Labs | inceptionlabs.ai
+  - Essential AI | essential.ai
+  - Sakana AI | sakana.ai
+  - Upstage | upstage.ai
+  - LG AI Research | lgresearch.ai
+  - Naver Cloud | navercloud.com | navercloud
+  - Sarvam AI | sarvam.ai
+  - Krutrim | olakrutrim.com
+  - Technology Innovation Institute | tii.ae
+  - G42 | g42.ai | g42ai
+  - Aleph Alpha | aleph-alpha.com
+  - Black Forest Labs | bfl.ai
+  - Stability AI | stability.ai
+  - Midjourney | midjourney.com
+  - Ideogram | ideogram.ai
+  - Recraft | recraft.ai
+  - Runway | runwayml.com
+  - Luma AI | lumalabs.ai
+  - Pika | pika.art
+  - PixVerse | pixverse.ai
+  - Kling AI | klingai.com
+  - Vidu | vidu.com
+  - Lightricks | lightricks.com
+  - ElevenLabs | elevenlabs.io
+  - Suno | suno.com
+  - Udio | udio.com
+  - Cartesia | cartesia.ai
+  - Deepgram | deepgram.com
+  - AssemblyAI | assemblyai.com
+  - Hume AI | hume.ai
+  - Fish Audio | fish.audio
+  - Voyage AI | voyageai.com
+  - Jina AI | jina.ai
+  - Nomic | nomic.ai
+  - Perplexity | perplexity.ai
+  - World Labs | worldlabs.ai
+  - Physical Intelligence | physicalintelligence.company | Physical-Intelligence
+  - Cursor | cursor.com
+  - LMSYS | lmsys.org | lm-sys
+  - Cognition | cognition.ai
+
+inference-provider:
+  - Together AI | together.ai
+  - Fireworks AI | fireworks.ai
+  - Groq | groq.com
+  - Cerebras | cerebras.ai
+  - SambaNova | sambanova.ai
+  - DeepInfra | deepinfra.com
+  - Baseten | baseten.co
+  - Replicate | replicate.com
+  - fal | fal.ai
+  - Modal | modal.com
+  - Anyscale | anyscale.com
+  - Novita AI | novita.ai
+  - Hyperbolic | hyperbolic.ai
+  - SiliconFlow | siliconflow.com
+  - Parasail | parasail.io
+  - Friendli | friendli.ai
+  - Lepton AI | lepton.ai
+  - OctoAI | octo.ai
+  - Nebius Token Factory | nebius.com
+  - Lambda | lambda.ai
+  - Hugging Face | huggingface.co
+  - OpenRouter | openrouter.ai
+  - Featherless | featherless.ai
+  - Chutes | chutes.ai
+  - Inference.net | inference.net
+  - kluster.ai | kluster.ai | kluster-ai
+  - NScale | nscale.com
+  - GMI Cloud | gmicloud.ai
+  - Clarifai | clarifai.com | Clarifai
+  - Predibase | predibase.com
+  - Infermatic | infermatic.ai
+  - Mancer | mancer.tech
+  - Venice | venice.ai
+  - Targon | targon.com
+  - AtlasCloud | atlascloud.ai
+  - WaveSpeed AI | wavespeed.ai
+  - Segmind | segmind.com
+  - Runware | runware.ai
+  - Prodia | prodia.com
+  - Cloudflare Workers AI | cloudflare.com
+  - Tinfoil | tinfoil.sh
+  - Phala | phala.com
+  - NEAR AI | near.ai
+  - AkashML | akashml.com
+  - Inceptron | inceptron.io
+  - Wafer | wafer.ai
+  - Makora | makora.com
+  - Liquid Inference | liquidinference.ai
+  - Architect | architect.co
+
+neocloud:
+  - CoreWeave | coreweave.com
+  - Lambda | lambda.ai
+  - Crusoe | crusoe.ai
+  - Nebius | nebius.com
+  - Nscale | nscale.com
+  - Vultr | vultr.com
+  - Voltage Park | voltagepark.com
+  - Together AI | together.ai
+  - TensorWave | tensorwave.com
+  - Fluidstack | fluidstack.io
+  - Applied Digital | applieddigital.com
+  - IREN | iren.com
+  - Core Scientific | corescientific.com
+  - TeraWulf | terawulf.com
+  - Cipher Mining | ciphermining.com
+  - Hut 8 | hut8.com
+  - Northern Data | northerndata.de
+  - Taiga Cloud | taigacloud.com
+  - Genesis Cloud | genesiscloud.com
+  - DataCrunch | datacrunch.io
+  - Verda | verda.com
+  - Hyperstack | hyperstack.cloud
+  - NexGen Cloud | nexgencloud.com
+  - Paperspace | paperspace.com
+  - DigitalOcean | digitalocean.com
+  - OVHcloud | ovhcloud.com
+  - Scaleway | scaleway.com
+  - Gcore | gcore.com
+  - Yotta | yotta.com
+  - E2E Networks | e2enetworks.com
+  - Sustainable Metal Cloud | smc.co
+  - Firmus | firmus.co
+  - Sharon AI | sharonai.com
+  - Radiant | radiantinfra.com
+  - Boost Run | boostrun.com
+  - GreenNode | greennode.ai
+  - Highreso | highreso.jp
+  - Sakura Internet | sakura.ad.jp
+  - Indosat Ooredoo | ioh.co.id
+  - HUMAIN | humain.com
+  - Core42 | core42.ai
+  - Khazna | khazna.ae
+  - Whitefiber | whitefiber.com
+  - Argentum AI | argentum.ai
+  - QumulusAI | qumulusai.com
+  - Ori | ori.co
+  - CUDO Compute | cudocompute.com
+  - Civo | civo.com
+  - Sesterce | sesterce.com
+  - Fluence | fluence.network
+
+hyperscaler:
+  - Amazon Web Services | aws.amazon.com
+  - Microsoft Azure | azure.microsoft.com
+  - Google Cloud | cloud.google.com
+  - Oracle Cloud | oracle.com
+  - IBM Cloud | cloud.ibm.com
+  - Alibaba Cloud | alibabacloud.com
+  - Tencent Cloud | tencentcloud.com
+  - Huawei Cloud | huaweicloud.com
+  - Baidu AI Cloud | intl.cloud.baidu.com
+  - Volcano Engine | volcengine.com
+  - Meta | meta.com
+  - Cloudflare | cloudflare.com
+
+gpu-provider:
+  - RunPod | runpod.io
+  - Vast.ai | vast.ai
+  - TensorDock | tensordock.com
+  - SaladCloud | salad.com
+  - io.net | io.net
+  - Akash Network | akash.network
+  - Aethir | aethir.com
+  - Render Network | rendernetwork.com
+  - Spheron | spheron.network
+  - Hyperbolic | hyperbolic.ai
+  - Prime Intellect | primeintellect.ai
+  - SF Compute | sfcompute.com
+  - Shadeform | shadeform.ai
+  - Thunder Compute | thundercompute.com
+  - Latitude.sh | latitude.sh
+  - Hetzner | hetzner.com
+  - Cherry Servers | cherryservers.com
+  - Massed Compute | massedcompute.com
+  - JarvisLabs | jarvislabs.ai
+  - Lightning AI | lightning.ai
+  - LeaderGPU | leadergpu.com
+  - Hivelocity | hivelocity.net
+  - phoenixNAP | phoenixnap.com
+  - Liquid Web | liquidweb.com
+  - Atlantic.Net | atlantic.net
+  - AceCloud | acecloud.ai
+  - Seeweb | seeweb.it
+  - Gridscale | gridscale.io
+  - Exoscale | exoscale.com
+  - UpCloud | upcloud.com
+  - Aruba Cloud | arubacloud.com
+  - Vessl AI | vessl.ai
+  - Brev | brev.dev
+  - Foundry | mlfoundry.com
+  - Mithril | mithril.ai
+  - Voltage Park | voltagepark.com
+  - Clore.ai | clore.ai
+  - Nosana | nosana.com
+  - Golem | golem.network
+  - Flux | runonflux.com
+  - Bittensor | bittensor.com
+  - Gensyn | gensyn.ai
+  - Exabits | exabits.ai
+  - Ornn | ornn.com
+  - Compute Exchange | compute.exchange
+
+gpu-company:
+  - NVIDIA | nvidia.com
+  - AMD | amd.com
+  - Intel | intel.com
+  - Google | google.com
+  - Amazon Web Services | aws.amazon.com
+  - Apple | apple.com
+  - Qualcomm | qualcomm.com
+  - Broadcom | broadcom.com
+  - Marvell | marvell.com
+  - Arm | arm.com
+  - MediaTek | mediatek.com
+  - Cerebras | cerebras.ai
+  - Groq | groq.com
+  - SambaNova | sambanova.ai
+  - Tenstorrent | tenstorrent.com
+  - Graphcore | graphcore.ai
+  - Etched | etched.com
+  - d-Matrix | d-matrix.ai
+  - MatX | matx.com
+  - Rivos | rivosinc.com
+  - Lightmatter | lightmatter.co
+  - Ayar Labs | ayarlabs.com
+  - Celestial AI | celestial.ai
+  - Untether AI | untether.ai | untetherai
+  - Axelera AI | axelera.ai
+  - Hailo | hailo.ai
+  - SiMa.ai | sima.ai
+  - Esperanto | esperanto.ai
+  - NextSilicon | nextsilicon.com
+  - Positron | positron.ai
+  - FuriosaAI | furiosa.ai
+  - Rebellions | rebellions.ai
+  - Taalas | taalas.com
+  - Fractile | fractile.ai
+  - Extropic | extropic.ai
+  - NeuReality | neureality.ai
+  - Blaize | blaize.com
+  - Mythic | mythic.ai
+  - EnCharge AI | enchargeai.com
+  - Cambricon | cambricon.com
+  - Moore Threads | mthreads.com
+  - Biren | birentech.com
+  - MetaX | metax-tech.com
+  - Iluvatar CoreX | iluvatar.com
+  - Hygon | hygon.cn
+  - Huawei Ascend | hiascend.com
+  - TSMC | tsmc.com
+  - Samsung Semiconductor | semiconductor.samsung.com
+  - SK hynix | skhynix.com
+  - Micron | micron.com
+  - ASML | asml.com
+  - Supermicro | supermicro.com
+  - Dell Technologies | dell.com
+  - HPE | hpe.com
+  - Lenovo | lenovo.com
+  - Gigabyte | gigabyte.com
+  - ASUS | asus.com
+  - MSI | msi.com
+  - Foxconn | foxconn.com
+  - Quanta QCT | qct.io
+  - Wiwynn | wiwynn.com
+  - Inventec | inventec.com
+  - Penguin Solutions | penguinsolutions.com
+  - Exxact | exxactcorp.com
+  - BIZON | bizon-tech.com
+  - Arista | arista.com | aristanetworks
+  - Astera Labs | asteralabs.com
+  - Credo | credosemi.com
+  - Vertiv | vertiv.com
+
+sandbox:
+  - E2B | e2b.dev
+  - Daytona | daytona.io
+  - Modal | modal.com
+  - Northflank | northflank.com
+  - Blaxel | blaxel.ai
+  - Runloop | runloop.ai
+  - CodeSandbox | codesandbox.io
+  - Together Code Sandbox | together.ai
+  - Vercel Sandbox | vercel.com
+  - Cloudflare Sandbox | cloudflare.com
+  - Fly.io Sprites | fly.io
+  - Koyeb | koyeb.com
+  - Beam | beam.cloud
+  - Morph | morph.so
+  - Freestyle | freestyle.sh
+  - Tensorlake | tensorlake.ai
+  - Novita Sandbox | novita.ai
+  - Hopx | hopx.ai
+  - Orgo | orgo.ai
+  - Scrapybara | scrapybara.com
+  - Browserbase | browserbase.com
+  - Steel | steel.dev
+  - Hyperbrowser | hyperbrowser.ai
+  - Kernel | onkernel.com
+  - Browserless | browserless.io
+  - Anchor Browser | anchorbrowser.io
+  - microsandbox | microsandbox.dev
+  - Firecracker | firecracker-microvm.github.io
+  - gVisor | gvisor.dev
+  - Kata Containers | katacontainers.io
+  - Docker | docker.com
+  - Ona | ona.com
+  - Coder | coder.com
+  - Replit | replit.com
+  - StackBlitz | stackblitz.com
+  - Railway | railway.com
+  - Render | render.com
+  - Depot | depot.dev
+  - Unikraft | unikraft.cloud
+  - Arrakis | github.com/abshkbh/arrakis | abshkbh
+  - Judge0 | judge0.com
+  - Riza | riza.io
+  - ForeverVM | forevervm.com
+  - Sandbase | sandbase.ai
+  - Cua | trycua.com
+  - Lifo | lifo.sh

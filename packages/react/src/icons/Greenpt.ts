@@ -1,0 +1,3 @@
+import { createIcon } from '../createIcon.js'
+
+export const Greenpt = createIcon("GreenPT", "0 0 24 24", {"fill":"currentColor"}, "<path d=\"M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0Zm0.38 18.56c-3.59 0-6.5-2.928-6.5-6.54 0-3.612 2.91-6.54 6.5-6.54 3.59 0 6.5 2.928 6.5 6.54 0 3.612-2.91 6.54-6.5 6.54Z\"></path>")

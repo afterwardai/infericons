@@ -1,0 +1,3 @@
+import { createIcon } from '../createIcon.js'
+
+export const Korouter = createIcon("KoRouter", "-53 0 364 364", {"fill":"currentColor"}, "<circle cx=\"49\" cy=\"51\" r=\"42\" />\n  <path d=\"M0 131H66C100 131 123 116 139 89C156 60 170 30 183 0H258C239 48 216 91 187 126C165 153 140 171 109 183C141 189 167 204 187 229C214 263 235 310 255 364H178C165 327 150 291 133 264C117 239 96 227 66 227V364H0V131Z\" />")

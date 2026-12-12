@@ -1,0 +1,3 @@
+import { createIcon } from '../createIcon.js'
+
+export const ParetoInference = createIcon("Pareto Inference", "35 29 180 180", {}, "<path d=\"M48 60 C113 60 174 93 194 194 H48 Z\" fill=\"currentColor\" fill-opacity=\"0.22\" />\n  <path d=\"M52 60 C113 60 174 93 194 190\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"13\" stroke-linecap=\"butt\" />\n  <path d=\"M48 44 V194 H202\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" />")

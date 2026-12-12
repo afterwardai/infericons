@@ -1,0 +1,18 @@
+{
+  "name": "infericons",
+  "version": "0.1.0",
+  "description": "Logos and icons for the inference market, for React",
+  "type": "module",
+  "sideEffects": false,
+  "files": ["dist", "assets"],
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./registry": { "types": "./dist/registry.d.ts", "default": "./dist/registry.js" },
+    "./catalog": { "types": "./dist/catalog.d.ts", "default": "./dist/catalog.js" },
+    "./logo": { "types": "./dist/logo.d.ts", "default": "./dist/logo.js" },
+    "./directory": { "types": "./dist/directory.d.ts", "default": "./dist/directory.js" }
+  },
+  "scripts": { "build": "rm -rf dist && tsc" },
+  "peerDependencies": { "react": ">=18" },
+  "devDependencies": { "@types/react": "^19", "@types/react-dom": "^19", "react": "^19", "react-dom": "^19", "typescript": "^5" }
+}

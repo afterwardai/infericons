@@ -1,0 +1,3 @@
+import { createIcon } from '../createIcon.js'
+
+export const Uplinkswitch = createIcon("UplinkSwitch", "0 0 100 100", {"fill":"none"}, "<rect x=\"3\" y=\"43\" width=\"14\" height=\"14\" rx=\"1.24\" stroke=\"currentColor\" stroke-width=\"2\" opacity=\"0.45\"/>\n  <rect x=\"23\" y=\"43\" width=\"14\" height=\"14\" rx=\"1.24\" stroke=\"currentColor\" stroke-width=\"2\" opacity=\"0.45\"/>\n  <rect x=\"43\" y=\"43\" width=\"14\" height=\"14\" rx=\"1.24\" stroke=\"currentColor\" stroke-width=\"2\" opacity=\"0.45\"/>\n  <rect x=\"63\" y=\"43\" width=\"14\" height=\"14\" rx=\"1.24\" stroke=\"currentColor\" stroke-width=\"2\" opacity=\"0.45\"/>\n  <rect x=\"82\" y=\"42\" width=\"16\" height=\"16\" rx=\"2.24\" fill=\"currentColor\"/>")

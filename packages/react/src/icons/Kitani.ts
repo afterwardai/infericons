@@ -1,0 +1,3 @@
+import { createIcon } from '../createIcon.js'
+
+export const Kitani = createIcon("Kitani", "350 350 553 553", {"fill":"currentColor"}, "<path d=\"M390 399 H863 V488 L670 589 H583 L390 488 Z M390 767 L586 665 H667 L863 767 V854 H390 Z\"/>")

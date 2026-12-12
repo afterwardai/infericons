@@ -1,0 +1,3 @@
+import { createIcon } from '../createIcon.js'
+
+export const ReflectionColor = createIcon("Reflection", "0 0 24 24", {"fill":"#1E3207"}, "<path d=\"M24 12a5.718 5.718 0 1 1-11.437 0A5.718 5.718 0 0 1 24 12M5.718 6.282a5.718 5.718 0 1 0 0 11.436 5.718 5.718 0 0 0 0-11.436M10.31 12a4.591 4.591 0 1 1-9.182 0 4.591 4.591 0 0 1 9.182 0\"></path>")

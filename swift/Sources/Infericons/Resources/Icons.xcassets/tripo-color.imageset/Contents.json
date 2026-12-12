@@ -1,0 +1,25 @@
+{
+ "images": [
+  {
+   "idiom": "universal",
+   "filename": "tripo-color.svg"
+  },
+  {
+   "idiom": "universal",
+   "filename": "tripo-color-dark.svg",
+   "appearances": [
+    {
+     "appearance": "luminosity",
+     "value": "dark"
+    }
+   ]
+  }
+ ],
+ "info": {
+  "author": "xcode",
+  "version": 1
+ },
+ "properties": {
+  "preserves-vector-representation": true
+ }
+}

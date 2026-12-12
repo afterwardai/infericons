@@ -1,0 +1,15 @@
+{
+ "images": [
+  {
+   "idiom": "universal",
+   "filename": "302-ai-mono.svg"
+  }
+ ],
+ "info": {
+  "author": "xcode",
+  "version": 1
+ },
+ "properties": {
+  "preserves-vector-representation": true
+ }
+}

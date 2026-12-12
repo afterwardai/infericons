@@ -1,0 +1,3 @@
+import { createIcon } from '../createIcon.js'
+
+export const Moneo = createIcon("Moneo", "0 0 24 24", {"fill":"none","stroke":"currentColor","strokeLinecap":"round","strokeLinejoin":"round"}, "<path stroke-width=\"1.5\" d=\"M12 1.5 21 6.7v10.6L12 22.5 3 17.3V6.7L12 1.5Z\"/>\n  <path stroke-width=\"1.75\" d=\"M7 16.5V7.7l5 5.1 5-5.1v8.8\"/>\n  <circle cx=\"12\" cy=\"3.8\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/>\n  <circle cx=\"3.9\" cy=\"8.3\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/>\n  <circle cx=\"20.1\" cy=\"8.3\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/>\n  <circle cx=\"12\" cy=\"20.2\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/>")

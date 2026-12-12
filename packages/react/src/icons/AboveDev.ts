@@ -1,0 +1,3 @@
+import { createIcon } from '../createIcon.js'
+
+export const AboveDev = createIcon("above.dev", "0 0 24 24", {"fill":"currentColor"}, "<path d=\"M14.25 2 6 13h4.5L9.75 22 18 11h-4.5L14.25 2z\"/>")

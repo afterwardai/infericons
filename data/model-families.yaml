@@ -1,0 +1,103 @@
+# One row for each model family: `id | Name | maker domain | brand id`.
+# The brand id names artwork in assets/brands. Leave it out when the family has
+# no mark of its own, and the maker's logo stands for it.
+text:
+  - claude | Claude | anthropic.com | claude
+  - gpt | GPT | openai.com | openai
+  - o-series | OpenAI o-series | openai.com | openai
+  - gemini | Gemini | deepmind.google | gemini
+  - gemma | Gemma | deepmind.google | gemma
+  - llama | Llama | ai.meta.com | llama
+  - muse | Muse | ai.meta.com | meta
+  - grok | Grok | x.ai | grok
+  - mistral | Mistral | mistral.ai | mistral
+  - deepseek | DeepSeek | deepseek.com | deepseek
+  - qwen | Qwen | qwen.ai | qwen
+  - kimi | Kimi | moonshot.ai | kimi
+  - glm | GLM | z.ai | chatglm
+  - minimax | MiniMax | minimax.io | minimax
+  - doubao | Doubao | seed.bytedance.com | doubao
+  - hunyuan | Hunyuan | hunyuan.tencent.com | hunyuan
+  - ernie | ERNIE | baidu.com | wenxin
+  - step | Step | stepfun.com | stepfun
+  - yi | Yi | 01.ai | yi
+  - baichuan | Baichuan | baichuan-ai.com | baichuan
+  - mimo | MiMo | mimo.xiaomi.com | xiaomimimo
+  - longcat | LongCat | longcat.chat | longcat
+  - ling | Ling | inclusion-ai.org | antgroup
+  - spark | Spark | xinghuo.xfyun.cn | spark
+  - sensenova | SenseNova | sensetime.com | sensenova
+  - internlm | InternLM | shlab.org.cn | internlm
+  - phi | Phi | microsoft.ai | microsoft
+  - nova | Nova | nova.amazon.com | nova
+  - nemotron | Nemotron | nvidia.com | nvidia
+  - granite | Granite | ibm.com | ibm
+  - command | Command | cohere.com | cohere
+  - aya | Aya | cohere.com | aya
+  - jamba | Jamba | ai21.com | ai21
+  - reka | Reka | reka.ai
+  - lfm | LFM | liquid.ai | liquid
+  - olmo | OLMo | allenai.org | ai2
+  - hermes | Hermes | nousresearch.com | nousresearch
+  - trinity | Trinity | arcee.ai | arcee
+  - mercury | Mercury | inceptionlabs.ai | inception
+  - solar | Solar | upstage.ai | upstage
+  - exaone | EXAONE | lgresearch.ai | lg
+  - hyperclova | HyperCLOVA X | navercloud.com
+  - sarvam | Sarvam | sarvam.ai | sarvam
+  - falcon | Falcon | tii.ae | tii
+  - jais | Jais | g42.ai
+  - luminous | Luminous | aleph-alpha.com | alephalpha
+  - dbrx | DBRX | databricks.com | dbrx
+  - arctic | Arctic | snowflake.com | snowflake
+  - sonar | Sonar | perplexity.ai | perplexity
+  - inkling | Inkling | thinkingmachines.ai | thinkingmachines
+  - dolphin | Dolphin | dphn.ai | dolphin
+  - openchat | OpenChat | openchat.team | openchat
+  - vicuna | Vicuna | lmsys.org
+  - rwkv | RWKV | rwkv.com | rwkv
+image:
+  - gpt-image | GPT Image | openai.com | openai
+  - dall-e | DALL-E | openai.com | dalle
+  - imagen | Imagen | deepmind.google | gemini
+  - nano-banana | Nano Banana | deepmind.google | nanobanana
+  - flux | FLUX | bfl.ai | flux
+  - stable-diffusion | Stable Diffusion | stability.ai | stability
+  - midjourney | Midjourney | midjourney.com | midjourney
+  - ideogram | Ideogram | ideogram.ai | ideogram
+  - recraft | Recraft | recraft.ai | recraft
+  - seedream | Seedream | seed.bytedance.com | bytedance
+  - kolors | Kolors | klingai.com | kolors
+  - hidream | HiDream | hidream.ai | hidream
+  - firefly | Firefly | adobe.com | adobefirefly
+video:
+  - veo | Veo | deepmind.google | gemini
+  - sora | Sora | openai.com | sora
+  - runway-gen | Runway Gen | runwayml.com | runway
+  - kling | Kling | klingai.com | kling
+  - seedance | Seedance | seed.bytedance.com | bytedance
+  - wan | Wan | qwen.ai | alibaba
+  - hailuo | Hailuo | minimax.io | hailuo
+  - ray | Ray | lumalabs.ai | luma
+  - pika | Pika | pika.art | pika
+  - pixverse | PixVerse | pixverse.ai | pixverse
+  - vidu | Vidu | vidu.com | vidu
+  - ltx | LTX | lightricks.com | lightricks
+  - happyhorse | HappyHorse | alibabacloud.com | happyhorse
+audio:
+  - whisper | Whisper | openai.com | openai
+  - voxtral | Voxtral | mistral.ai | mistral
+  - scribe | Scribe | elevenlabs.io | elevenlabs
+  - sonic | Sonic | cartesia.ai
+  - nova-speech | Deepgram Nova | deepgram.com
+  - universal | Universal | assemblyai.com | assemblyai
+  - suno | Suno | suno.com | suno
+  - udio | Udio | udio.com | udio
+  - fish-speech | Fish Speech | fish.audio | fishaudio
+embedding:
+  - voyage | Voyage | voyageai.com | voyage
+  - jina | Jina Embeddings | jina.ai | jina
+  - nomic-embed | Nomic Embed | nomic.ai
+  - bge | BGE | baai.ac.cn | baai
+  - cohere-embed | Cohere Embed | cohere.com | cohere
+  - openai-embed | OpenAI Embeddings | openai.com | openai

@@ -1,0 +1,3 @@
+import { createIcon } from '../createIcon.js'
+
+export const Sagg = createIcon("SAGG", "0 0 24 24", {"fill":"none","stroke":"currentColor","strokeWidth":"1.3","strokeLinecap":"square","strokeLinejoin":"miter"}, "<polyline points=\"6.25,7 1.85,7 1.85,12 6.25,12 6.25,17 1.85,17\"/>\n  <polyline points=\"7.15,17 7.15,7 11.55,7 11.55,17\"/>\n  <line x1=\"7.15\" y1=\"12\" x2=\"11.55\" y2=\"12\"/>\n  <polyline points=\"16.85,7 12.45,7 12.45,17 16.85,17 16.85,12 14.65,12\"/>\n  <polyline points=\"22.15,7 17.75,7 17.75,17 22.15,17 22.15,12 19.95,12\"/>")

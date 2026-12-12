@@ -1,0 +1,3 @@
+import { createIcon } from '../createIcon.js'
+
+export const Kenari = createIcon("Kenari", "0 0 512 512", {}, "<text x=\"140\" y=\"365\" text-anchor=\"start\" font-family=\"Archivo, system-ui, sans-serif\" font-size=\"330\" font-weight=\"800\" letter-spacing=\"-0.06em\" fill=\"currentColor\">k</text>\n  <rect x=\"328\" y=\"309\" width=\"56\" height=\"56\" fill=\"currentColor\" opacity=\"0.5\"/>")

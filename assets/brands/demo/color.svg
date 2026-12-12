@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img">
+  <title>Demo</title>
+  <!-- Drawn to survive a circular crop: the badge on a model mark clips this
+       square to its inscribed circle, so every stroke stays within r=44 of
+       centre.
+
+       A tilde, because this agent answers from a local stand-in: the auction,
+       the cap and the settlement around it are real and the tokens are not.
+       The orange is the same one the `mock` chip uses on the row beside it.
+
+       No background: the mark sits on the white plate every logo is drawn on,
+       so a provider reads the same way as a model creator beside it. -->
+  <path d="M26 58 C34 40, 44 40, 50 50 C56 60, 66 60, 74 42" fill="none"
+        stroke="#b4700f" stroke-width="12" stroke-linecap="round"/>
+</svg>

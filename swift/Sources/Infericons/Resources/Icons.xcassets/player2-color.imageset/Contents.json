@@ -1,0 +1,25 @@
+{
+ "images": [
+  {
+   "idiom": "universal",
+   "filename": "player2-color.svg"
+  },
+  {
+   "idiom": "universal",
+   "filename": "player2-color-dark.svg",
+   "appearances": [
+    {
+     "appearance": "luminosity",
+     "value": "dark"
+    }
+   ]
+  }
+ ],
+ "info": {
+  "author": "xcode",
+  "version": 1
+ },
+ "properties": {
+  "preserves-vector-representation": true
+ }
+}

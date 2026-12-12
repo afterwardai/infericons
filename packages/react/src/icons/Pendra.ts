@@ -1,0 +1,3 @@
+import { createIcon } from '../createIcon.js'
+
+export const Pendra = createIcon("Pendra", "0 0 150 150", {"fill":"currentColor"}, "<g transform=\"matrix(1.46991,0,0,1.46991,-151.41,-386.933)\">\n    <g transform=\"matrix(5.96537e-17,0.857236,-3.15843,1.91599e-16,978.649,169.416)\">\n      <rect x=\"123.238\" y=\"248.157\" width=\"88.679\" height=\"26.05\" style=\"fill:none;stroke:currentColor;stroke-width:6.12px;\"/>\n    </g>\n    <g transform=\"matrix(0.680313,0,0,0.680313,98.5276,270.41)\">\n      <rect x=\"99.75\" y=\"76.548\" width=\"24.655\" height=\"24.64\" style=\"fill:currentColor;\"/>\n    </g>\n  </g>")
