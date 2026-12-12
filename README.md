@@ -1,69 +1,157 @@
+<p align="center">
+  <img src="brand/banner.png" alt="Infericons. Every logo in inference. Logos and icons for React and SwiftUI." width="100%">
+</p>
+
 # Infericons
 
-Logos and icons for the inference market, for React and SwiftUI: model
-families, model labs, inference providers, gateways, neoclouds, hyperscalers,
-GPU providers, GPU and chip companies, sandbox companies, projects, tools and
-generic glyphs.
+Every logo in inference, for React and SwiftUI.
+
+**2,870 assets:** 1,424 vector icons and 1,446 company logos.
+
+| Set | Count |
+|---|---|
+| Model families | 95 |
+| Model labs | 124 |
+| Inference providers | 344 |
+| LLM gateways | 188 |
+| Neoclouds | 50 |
+| Hyperscalers | 14 |
+| GPU providers | 224 |
+| GPU and chip companies | 108 |
+| Sandbox companies | 58 |
+| Generic glyphs | 37 |
+
+One company can be in more than one set. Not every company has a logo.
 [`NOTICE.md`](NOTICE.md) states what you can redistribute.
+
+[Install](#install) · [React](#react) · [SwiftUI](#swiftui) ·
+[Gallery](#gallery) · [Architect](#architect) · [Contribute](#update-the-set) ·
+[License](#logos-and-license)
 
 ## Install
 
-React:
+### React
 
 ```bash
 npm install github:afterwardai/infericon
 ```
 
-SwiftUI, in `Package.swift`:
+Needs React 18 or newer. The package builds itself on install.
+
+### SwiftUI
+
+In `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/afterwardai/infericon", branch: "main")
+dependencies: [
+  .package(url: "https://github.com/afterwardai/infericon", branch: "main")
+],
+targets: [
+  .target(name: "App", dependencies: [
+    .product(name: "Infericons", package: "infericon"),
+    .product(name: "InfericonsDirectory", package: "infericon"),  // company logos
+  ])
+]
 ```
+
+In Xcode, choose **File > Add Package Dependencies** and paste the URL.
+
+Needs Swift 5.9, and iOS 16, macOS 13 or visionOS 1.
 
 ## React
 
 ```tsx
-import { Claude, Openai, GpuGlyph } from 'infericons'               // tree-shakable
-import { InferenceIcon } from 'infericons/registry'                  // by id; imports every icon
-import { brandForModel, organizations } from 'infericons/catalog'    // data only
-import { directoryLogos } from 'infericons/directory'                // URL of each organization logo
+import { ClaudeColor, Openai, GpuGlyph } from 'infericons'
 
-<Claude size={20} />
-<InferenceIcon id={brandForModel('claude-sonnet-5-5') ?? ''} title="Claude" />
-<img src={directoryLogos['e2b']} alt="E2B" height={20} />
+export function Models() {
+  return (
+    <>
+      <ClaudeColor size={24} />
+      <Openai size={24} title="OpenAI" />
+      <GpuGlyph size={24} />
+    </>
+  )
+}
 ```
 
-A mono icon takes the text color. Raster files are resolved with
-`new URL(..., import.meta.url)`, which Vite and webpack 5 understand.
+A mono icon takes the text color. Pass `title` to name an icon for screen
+readers. An icon without a title is decoration.
 
-One logo for any company, vector when there is one:
+Find an icon from a model name:
 
 ```tsx
-import { CompanyLogo } from 'infericons/logo'
-import { companiesIn, modelFamilies } from 'infericons/catalog'
+import { brandForModel } from 'infericons/catalog'
+import { InferenceIcon } from 'infericons/registry'
 
-companiesIn('sandbox').map((c) => <CompanyLogo key={c.id} id={c.id} size={20} title={c.name} />)
+<InferenceIcon id={brandForModel('claude-sonnet-5-5') ?? ''} size={24} />
 ```
+
+Show a logo for each company of one kind:
+
+```tsx
+import { companiesIn } from 'infericons/catalog'
+import { CompanyLogo } from 'infericons/logo'
+
+companiesIn('sandbox').map((c) => <CompanyLogo key={c.id} id={c.id} size={24} title={c.name} />)
+```
+
+| Import | What it gives | Bundle |
+|---|---|---|
+| `infericons` | one component for each icon | small, tree-shakable |
+| `infericons/catalog` | names, ids and categories | data only |
+| `infericons/registry` | icons by id | every icon |
+| `infericons/logo` | `CompanyLogo`, vector or raster | every icon |
+| `infericons/directory` | URL of each company logo | URLs only |
+
+Raster files are resolved with `new URL(..., import.meta.url)`, which Vite and
+webpack 5 understand.
 
 ## SwiftUI
 
-Add the package, then:
-
 ```swift
 import Infericons
-import InfericonsDirectory   // only if you show directory logos
+import InfericonsDirectory  // only for company logos
+import SwiftUI
 
-BrandIcon(.claude, size: 20)
-InferenceBrand.openai.image(.mono).foregroundStyle(.secondary)
-InferenceGlyph.gpu.image
+struct Models: View {
+  var body: some View {
+    HStack {
+      BrandIcon(.claude, size: 24)
+      BrandIcon(.openai, variant: .mono, size: 24)
+      InferenceGlyph.gpu.image
+      CompanyLogo("e2b", size: 24)
+    }
+  }
+}
+```
+
+```swift
 InferenceCatalog.shared.brand(forModel: "claude-sonnet-5-5")
-DirectoryLogo.image(for: "e2b")
-CompanyLogo("e2b", size: 20)
 InferenceCatalog.shared.organizations(in: .sandbox)
 ```
 
 The icons are in an asset catalog, which Xcode compiles. `swift build` alone
 does not compile it, so the images do not load in a command line build.
+
+## Gallery
+
+Search every logo and copy its React, SwiftUI or SVG code.
+
+```bash
+git clone https://github.com/afterwardai/infericon.git
+```
+
+```bash
+cd infericon && npm install && npm run preview
+```
+
+```bash
+open preview/index.html
+```
+
+- Press `/` to search. A GPU name such as `h100` finds its maker.
+- Choose **React**, **SwiftUI** or **SVG**, then press **Copy** on a logo.
+- Open a logo to see each variant and to download its file.
 
 ## Architect
 
@@ -81,41 +169,30 @@ BrandIcon(.architect, variant: .fullWhite, size: 32)
 
 The market icons of the brand kit are glyphs named `architect-*`.
 
-## Add a company or a model
-
-Add a row to [`data/companies.yaml`](data/companies.yaml) or
-[`data/model-families.yaml`](data/model-families.yaml). Then run `npm run fetch`,
-which downloads the site icon of each company that has none, and `collect`,
-`build` and `check`. `npm run fetch -- --refresh` reads the public directories
-again. Look at the gallery after a fetch: a site can serve a placeholder icon.
-
 ## Update the set
 
-`assets/`, `catalog/` and the generated sources are build outputs. Change the
-sources or the scripts, not those files.
+`assets/`, `catalog/`, `preview/` and the generated sources are build outputs.
+Change the sources or the scripts, not those files.
 
-```bash
-npm install
-```
+| Command | What it does |
+|---|---|
+| `npm run fetch` | downloads the site icon of each company that has none; `-- --refresh` reads the public directories again |
+| `npm run collect` | copies the artwork and writes `catalog/catalog.json` |
+| `npm run build` | writes both packages and compiles the React one |
+| `npm run check` | renders every icon and checks the catalog |
+| `npm run preview` | writes the gallery |
+| `npm run brand` | draws the [brand kit](brand/README.md), icons and social image again |
 
-```bash
-npm run collect
-```
+To add a company or a model, add a row to
+[`data/companies.yaml`](data/companies.yaml) or
+[`data/model-families.yaml`](data/model-families.yaml). Then run `fetch`,
+`collect`, `build` and `check`, in that order. Look at the gallery after a
+fetch, because a site can serve a placeholder icon.
 
-```bash
-npm run build
-```
-
-```bash
-npm run check
-```
-
-`collect` reads the `inferx`, `compute-hub` and `compute-spot` checkouts beside
-this folder (or under `INFERICON_SOURCES`), and needs macOS with Swift. Run
-`node scripts/collect.mjs --refresh-models` to read the model list again.
-`npm run preview` writes a gallery to `preview/index.html`. Press `/` to search,
-pick React, SwiftUI or SVG, then press Copy on a logo. Open a logo to see each
-variant and to download its file.
+`collect` needs macOS with Swift, and private Architect checkouts (`inferx`,
+`compute-hub` and `compute-spot`) beside this folder or under
+`INFERICON_SOURCES`. `node scripts/collect.mjs --refresh-models` reads the model
+list again. `build`, `check` and `preview` need only this repository.
 
 Run the Swift tests with Xcode:
 

@@ -115,4 +115,5 @@ const kinds = { all: 'All', model: 'Models', ...catalog.categories, glyph: 'Icon
 mkdirSync(at('../preview/'), { recursive: true })
 writeFileSync(at('../preview/data.js'), `window.GALLERY=${JSON.stringify({ kinds, entries, art, totals: { icons: Object.keys(art).length, logos: catalog.organizations.filter((o) => o.logo).length } })}`)
 for (const f of ['index.html', 'gallery.css', 'gallery.js']) copyFileSync(at(`./gallery/${f}`), at(`../preview/${f}`))
+for (const f of ['mark.svg', 'icons/favicon.ico', 'icons/apple-touch-icon.png']) copyFileSync(at(`../brand/${f}`), at(`../preview/${f.split('/').pop()}`))
 console.log(`wrote preview/: ${entries.length} entries`)
