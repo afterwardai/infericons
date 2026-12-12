@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "files": {
+    "includes": [
+      "scripts/**/*.mjs",
+      "scripts/**/*.js",
+      "packages/react/src/createIcon.ts",
+      "packages/react/src/createLogo.ts"
+    ]
+  },
+  "formatter": { "indentStyle": "space", "indentWidth": 2, "lineWidth": 120 },
+  "javascript": { "formatter": { "quoteStyle": "single", "semicolons": "asNeeded" } },
+  "linter": { "enabled": true, "rules": { "preset": "recommended" } }
+}

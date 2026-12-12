@@ -22,36 +22,47 @@ async function get(url, limit = 3_000_000) {
   if (body.length > limit) throw new Error('too large')
   return { body, url: res.url }
 }
-const save = (p, v) => writeFileSync(p, JSON.stringify(v, null, 1) + '\n')
+const save = (p, v) => writeFileSync(p, `${JSON.stringify(v, null, 1)}\n`)
 
 // --- snapshots of the public directories ---
 const orFile = join(snapshots, 'openrouter-providers.json')
 const mdFile = join(snapshots, 'modelsdev-providers.json')
 if (!existsSync(orFile) || process.argv.includes('--refresh')) {
   const { data } = JSON.parse((await get('https://openrouter.ai/api/v1/providers')).body)
-  save(orFile, data.filter((p) => p.slug !== 'fake-provider' && p.slug !== 'stealth').map((p) => {
-    const link = p.status_page_url ?? p.privacy_policy_url ?? p.terms_of_service_url
-    const host = domainOf(link)?.replace(/^(status|trust|legal)\./, '') ?? null
-    return { id: p.slug, name: p.name, url: host && `https://${host}` }
-  }))
+  save(
+    orFile,
+    data
+      .filter((p) => p.slug !== 'fake-provider' && p.slug !== 'stealth')
+      .map((p) => {
+        const link = p.status_page_url ?? p.privacy_policy_url ?? p.terms_of_service_url
+        const host = domainOf(link)?.replace(/^(status|trust|legal)\./, '') ?? null
+        return { id: p.slug, name: p.name, url: host && `https://${host}` }
+      }),
+  )
 }
 if (!existsSync(mdFile) || process.argv.includes('--refresh')) {
   const data = JSON.parse((await get('https://models.dev/api.json', 20_000_000)).body)
-  save(mdFile, Object.values(data).map((p) => {
-    const host = domainOf(p.doc)
-    return { id: p.id, name: p.name, url: host && `https://${host}` }
-  }))
+  save(
+    mdFile,
+    Object.values(data).map((p) => {
+      const host = domainOf(p.doc)
+      return { id: p.id, name: p.name, url: host && `https://${host}` }
+    }),
+  )
 }
 
-const hub = readdirSync(join(hubDir, 'data/organizations')).sort()
+const hub = readdirSync(join(hubDir, 'data/organizations'))
+  .sort()
   .map((f) => parse(readFileSync(join(hubDir, 'data/organizations', f), 'utf8')))
 const all = companies(hub)
 
 async function pool(items, size, work) {
   let next = 0
-  await Promise.all(Array.from({ length: size }, async () => {
-    while (next < items.length) await work(items[next++])
-  }))
+  await Promise.all(
+    Array.from({ length: size }, async () => {
+      while (next < items.length) await work(items[next++])
+    }),
+  )
 }
 
 // --- vector logos from models.dev (MIT) ---
@@ -79,7 +90,12 @@ function kind(body) {
   if (body.subarray(0, 4).equals(Buffer.from([0, 0, 1, 0]))) return 'ico'
   if (body.subarray(0, 4).toString() === 'GIF8') return 'gif'
   if (body.subarray(8, 12).toString() === 'WEBP') return 'webp'
-  if (/^\s*(<\?xml[^>]*>\s*)?(<!--[\s\S]*?-->\s*)*(<!DOCTYPE svg[^>]*>\s*)?<svg\b/i.test(body.subarray(0, 2000).toString())) return 'svg'
+  if (
+    /^\s*(<\?xml[^>]*>\s*)?(<!--[\s\S]*?-->\s*)*(<!DOCTYPE svg[^>]*>\s*)?<svg\b/i.test(
+      body.subarray(0, 2000).toString(),
+    )
+  )
+    return 'svg'
   return null
 }
 
@@ -99,7 +115,9 @@ function keep(id, body) {
   if (type === 'svg') execFileSync(join(root, '.build/rasterize'), [raw, out], { stdio: 'ignore' })
   else {
     if (width(raw) < 32) throw new Error('smaller than 32 px')
-    execFileSync('sips', ['-s', 'format', type === 'jpg' ? 'jpeg' : 'png', '-Z', '256', raw, '--out', out], { stdio: 'ignore' })
+    execFileSync('sips', ['-s', 'format', type === 'jpg' ? 'jpeg' : 'png', '-Z', '256', raw, '--out', out], {
+      stdio: 'ignore',
+    })
   }
   return name
 }
@@ -113,11 +131,16 @@ function candidates(html, base) {
     if (!href || !/icon/.test(rel) || /mask-icon/.test(rel)) continue
     const size = Number(/sizes=["']?(\d+)/i.exec(tag)?.[1] ?? 0)
     try {
-      found.push({ url: new URL(decode(href[1] ?? href[2] ?? href[3]), base).href, score: (/apple/.test(rel) ? 1000 : 0) + size })
+      found.push({
+        url: new URL(decode(href[1] ?? href[2] ?? href[3]), base).href,
+        score: (/apple/.test(rel) ? 1000 : 0) + size,
+      })
     } catch {}
   }
   const paths = ['/apple-touch-icon.png', '/favicon.ico'].map((p) => new URL(p, base).href)
-  return [...found.sort((a, b) => b.score - a.score).map((f) => f.url), ...paths].filter((u) => u.startsWith('https://'))
+  return [...found.sort((a, b) => b.score - a.score).map((f) => f.url), ...paths].filter((u) =>
+    u.startsWith('https://'),
+  )
 }
 
 async function fromSite(company) {
@@ -144,7 +167,8 @@ const OWN_HOST = new Set(['github', 'x', 'hugging-face', 'huggingface', 'npm'])
 // Their sites serve a placeholder or the default icon of a site builder.
 const PLACEHOLDER = new Set(['gds-holdings', 'rivos', 'kunlunxin', 'samsung-catalyst-fund'])
 const missing = all.filter(
-  (c) => !PLACEHOLDER.has(c.id) && !(c.hubLogo && existsSync(join(hubDir, 'apps/web/public', c.hubLogo))) && !sources[c.id],
+  (c) =>
+    !PLACEHOLDER.has(c.id) && !(c.hubLogo && existsSync(join(hubDir, 'apps/web/public', c.hubLogo))) && !sources[c.id],
 )
 console.log(`${all.length} companies, ${missing.length} without a raster logo`)
 const failed = []
@@ -172,5 +196,6 @@ console.log(failed.sort().join('\n'))
 console.log('check these titles:')
 for (const c of missing) {
   const s = sources[c.id]
-  if (s?.title && !norm(s.title).includes(norm(c.name.split(' ')[0]))) console.log(`  ${c.id} (${c.domain}): ${s.title.slice(0, 80)}`)
+  if (s?.title && !norm(s.title).includes(norm(c.name.split(' ')[0])))
+    console.log(`  ${c.id} (${c.domain}): ${s.title.slice(0, 80)}`)
 }

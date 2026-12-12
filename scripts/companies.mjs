@@ -30,7 +30,11 @@ const HUB_KINDS = {
   sandbox_provider: 'sandbox',
 }
 
-export const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+export const slug = (s) =>
+  s
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
 export const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '')
 
 // Hosts that many companies share, so they identify none of them.
@@ -49,15 +53,25 @@ export function domainOf(url) {
 export function companies(hub) {
   const list = []
   const byKey = new Map()
-  const keys = (name, domain) =>
-    [norm(name), domain && !SHARED.test(domain) ? `d:${domain}` : null].filter(Boolean)
+  const keys = (name, domain) => [norm(name), domain && !SHARED.test(domain) ? `d:${domain}` : null].filter(Boolean)
 
   function add({ id, name, url, category, from, github, extra }) {
     const domain = domainOf(url)
     // A name match wins; a domain match alone joins only different spellings.
-    let entry = keys(name, domain).map((k) => byKey.get(k)).find(Boolean)
+    let entry = keys(name, domain)
+      .map((k) => byKey.get(k))
+      .find(Boolean)
     if (!entry) {
-      entry = { id: id ?? slug(name), name, domain, url: url ?? null, github: null, categories: new Set(), from, ...extra }
+      entry = {
+        id: id ?? slug(name),
+        name,
+        domain,
+        url: url ?? null,
+        github: null,
+        categories: new Set(),
+        from,
+        ...extra,
+      }
       list.push(entry)
     }
     for (const k of keys(name, domain)) if (!byKey.has(k)) byKey.set(k, entry)
@@ -78,7 +92,9 @@ export function companies(hub) {
       github: /github\.com\/([\w.-]+)/.exec(org.links?.github ?? '')?.[1],
       extra: { kinds: org.kinds ?? [], hubLogo: org.logo_url ?? null },
     })
-    for (const kind of org.kinds ?? []) if (HUB_KINDS[kind] && !(kind === 'hyperscaler' && NOT_HYPERSCALER.has(org.slug))) entry.categories.add(HUB_KINDS[kind])
+    for (const kind of org.kinds ?? [])
+      if (HUB_KINDS[kind] && !(kind === 'hyperscaler' && NOT_HYPERSCALER.has(org.slug)))
+        entry.categories.add(HUB_KINDS[kind])
   }
 
   for (const [category, rows] of Object.entries(parse(read('data/companies.yaml')))) {

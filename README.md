@@ -25,7 +25,7 @@ One company can be in more than one set. Not every company has a logo.
 [`NOTICE.md`](NOTICE.md) states what you can redistribute.
 
 [Install](#install) · [React](#react) · [SwiftUI](#swiftui) ·
-[Gallery](#gallery) · [Architect](#architect) · [Contribute](#update-the-set) ·
+[Gallery](#gallery) · [Architect](#architect) · [Contribute](CONTRIBUTING.md) ·
 [License](#logos-and-license)
 
 ## Install
@@ -192,6 +192,9 @@ BrandIcon(.architect, variant: .fullWhite, size: 32)
 The market icons of the brand kit are glyphs named `architect-*`.
 
 ## Update the set
+
+To add or fix a logo, read [CONTRIBUTING.md](CONTRIBUTING.md). The commands below
+are for maintainers.
 
 `assets/`, `catalog/`, `preview/` and the generated sources are build outputs.
 Change the sources or the scripts, not those files.

@@ -4,7 +4,16 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { brandForModel, brands, categories, companiesIn, gpus, models as allModels, modelFamilies, organizations } from '../packages/react/dist/catalog.js'
+import {
+  models as allModels,
+  brandForModel,
+  brands,
+  categories,
+  companiesIn,
+  gpus,
+  modelFamilies,
+  organizations,
+} from '../packages/react/dist/catalog.js'
 import { directoryLogos } from '../packages/react/dist/directory.js'
 import { CompanyLogo } from '../packages/react/dist/logo.js'
 import { icons } from '../packages/react/dist/registry.js'
@@ -43,4 +52,3 @@ assert.equal(brandForModel('claude-sonnet-5-5'), 'claude')
 assert.equal(brandForModel('meta-llama/llama-9'), 'llama')
 assert.equal(brandForModel('no-such-thing'), null)
 console.log(`ok: ${Object.keys(html).length} icons, ${Object.keys(directoryLogos).length} directory logos`)
-

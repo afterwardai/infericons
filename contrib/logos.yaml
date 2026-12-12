@@ -1,0 +1,12 @@
+# Logos added by contributors. See CONTRIBUTING.md.
+#
+# Each entry needs artwork in contrib/logos/<id>/:
+#   color.svg and/or mono.svg   a vector mark (preferred)
+#   logo.png or logo.jpg        only when no vector exists
+#
+# - id: example-labs
+#   name: Example Labs
+#   website: https://example.com
+#   categories: [inference-provider]
+#   source: https://example.com/brand    # where the artwork came from
+[]

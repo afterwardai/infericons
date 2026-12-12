@@ -1,7 +1,7 @@
 // Writes the React and Swift packages from catalog/catalog.json and assets/.
 // Needs `cwebp` (brew install webp) for the small logos of the React package.
 import { execFileSync } from 'node:child_process'
-import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, extname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { forCoreSvg } from './coresvg.mjs'
@@ -15,10 +15,19 @@ const reactAssets = join(root, 'packages/react/assets')
 const swift = join(root, 'swift/Sources')
 const xc = join(swift, 'Infericons/Resources/Icons.xcassets')
 const swiftDirectory = join(swift, 'InfericonsDirectory/Resources')
-for (const d of [join(reactSrc, 'icons'), join(reactSrc, 'sets'), reactAssets, xc, swiftDirectory, join(swift, 'Infericons/Generated')]) {
+for (const d of [
+  join(reactSrc, 'icons'),
+  join(reactSrc, 'sets'),
+  xc,
+  swiftDirectory,
+  join(swift, 'Infericons/Generated'),
+]) {
   rmSync(d, { recursive: true, force: true })
   mkdirSync(d, { recursive: true })
 }
+// Converted logos stay, so another version of cwebp does not rewrite them all.
+mkdirSync(join(reactAssets, 'directory'), { recursive: true })
+for (const f of readdirSync(reactAssets)) if (f !== 'directory') rmSync(join(reactAssets, f), { recursive: true })
 const write = (p, text) => {
   mkdirSync(dirname(p), { recursive: true })
   writeFileSync(p, text)
@@ -27,7 +36,9 @@ const json = (v) => JSON.stringify(v)
 
 // --- SVG helpers ---
 function parseSvg(path) {
-  const text = readFileSync(path, 'utf8').replace(/<!--[\s\S]*?-->/g, '').replace(/<\?xml[^>]*>/, '')
+  const text = readFileSync(path, 'utf8')
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<\?xml[^>]*>/, '')
   const [, attrText, inner] = /<svg\b([^>]*)>([\s\S]*)<\/svg>/.exec(text) ?? []
   if (inner === undefined) throw new Error(`not an SVG: ${path}`)
   // The markup goes into the page, so refuse anything that can run or fetch.
@@ -45,7 +56,18 @@ function parseSvg(path) {
 
 const pascal = (s) =>
   s.replace(/[^A-Za-z0-9]+(\w)?/g, (_, c) => c?.toUpperCase() ?? '').replace(/^\w/, (c) => c.toUpperCase())
-const VARIANT_SUFFIX = { mono: '', color: 'Color', text: 'Text', 'text-cn': 'TextCn', brand: 'Brand', 'brand-color': 'BrandColor', 'text-color': 'TextColor', white: 'White', full: 'Full', 'full-white': 'FullWhite' }
+const VARIANT_SUFFIX = {
+  mono: '',
+  color: 'Color',
+  text: 'Text',
+  'text-cn': 'TextCn',
+  brand: 'Brand',
+  'brand-color': 'BrandColor',
+  'text-color': 'TextColor',
+  white: 'White',
+  full: 'Full',
+  'full-white': 'FullWhite',
+}
 
 // --- collect every icon once ---
 const icons = [] // { key, group, id, variant, title, file }
@@ -91,7 +113,10 @@ for (const { name } of registry) {
   const p = join(reactSrc, `icons/${name}.ts`)
   write(p, readFileSync(p, 'utf8').replace("'../createIcon'", "'../createIcon.js'"))
 }
-write(join(reactSrc, 'index.ts'), [`export type { IconProps } from './createIcon.js'`, ...exportsList].join('\n') + '\n')
+write(
+  join(reactSrc, 'index.ts'),
+  `${[`export type { IconProps } from './createIcon.js'`, ...exportsList].join('\n')}\n`,
+)
 write(
   join(reactSrc, 'registry.ts'),
   [
@@ -123,7 +148,9 @@ write(
 
 const slim = (list, keys) => list.map((e) => Object.fromEntries(keys.map((k) => [k, e[k]])))
 const data = {
-  brands: Object.fromEntries(Object.entries(catalog.brands).map(([id, b]) => [id, { name: b.name, variants: Object.keys(b.variants) }])),
+  brands: Object.fromEntries(
+    Object.entries(catalog.brands).map(([id, b]) => [id, { name: b.name, variants: Object.keys(b.variants) }]),
+  ),
   creators: catalog.creators,
   families: catalog.families,
   organizations: slim(catalog.organizations, ['id', 'name', 'categories', 'kinds', 'website', 'brand']),
@@ -137,13 +164,25 @@ write(
   join(reactSrc, 'catalog.ts'),
   `// Generated. Names and ids only, no artwork.
 export interface Brand { name: string; variants: string[] }
-export type Category = ${Object.keys(catalog.categories).map((c) => `'${c}'`).join(' | ')}
+export type Category = ${Object.keys(catalog.categories)
+    .map((c) => `'${c}'`)
+    .join(' | ')}
 export interface ModelFamily { id: string; name: string; modality: string; maker: string | null; brand: string | null }
 export interface Organization { id: string; name: string; categories: Category[]; kinds: string[]; website: string | null; brand: string | null }
 export interface Project { id: string; name: string; organization: string; github: string | null; brand: string | null }
 export interface Gpu { id: string; name: string; vendor: string; brand: string | null }
 export interface Model { id: string; modality: string; brand: string | null }
-${Object.entries({ brands: 'Record<string, Brand>', creators: 'Record<string, { name: string; brand: string | null }>', families: 'Record<string, string | null>', organizations: 'Organization[]', projects: 'Project[]', gpus: 'Gpu[]', models: 'Model[]', categories: 'Record<Category, string>', modelFamilies: 'ModelFamily[]' })
+${Object.entries({
+  brands: 'Record<string, Brand>',
+  creators: 'Record<string, { name: string; brand: string | null }>',
+  families: 'Record<string, string | null>',
+  organizations: 'Organization[]',
+  projects: 'Project[]',
+  gpus: 'Gpu[]',
+  models: 'Model[]',
+  categories: 'Record<Category, string>',
+  modelFamilies: 'ModelFamily[]',
+})
   .map(([k, t]) => `export const ${k}: ${t} = /* @__PURE__ */ JSON.parse(${json(json(data[k]))})`)
   .join('\n')}
 
@@ -168,8 +207,19 @@ const logos = catalog.organizations.filter((o) => o.logo)
 const webp = (o) => o.logo.replace(/\.\w+$/, '.webp')
 for (const o of logos) {
   // 128 px WebP is sharp up to 64 px on a 2x screen, at about a sixth of the bytes.
-  mkdirSync(join(reactAssets, 'directory'), { recursive: true })
-  execFileSync('cwebp', ['-quiet', '-q', '85', '-resize', '128', '0', join(assets, o.logo), '-o', join(reactAssets, webp(o))])
+  if (!existsSync(join(reactAssets, webp(o)))) {
+    execFileSync('cwebp', [
+      '-quiet',
+      '-q',
+      '85',
+      '-resize',
+      '128',
+      '0',
+      join(assets, o.logo),
+      '-o',
+      join(reactAssets, webp(o)),
+    ])
+  }
   cpSync(join(assets, o.logo), join(swiftDirectory, o.logo.replace('directory/', '')), { recursive: true })
 }
 write(
@@ -242,6 +292,10 @@ export const ${component} = /* @__PURE__ */ createLogo(
   )
 }
 
+const wanted = new Set(logos.map((o) => webp(o).replace('directory/', '')))
+for (const f of readdirSync(join(reactAssets, 'directory')))
+  if (!wanted.has(f)) rmSync(join(reactAssets, 'directory', f))
+
 const SETS = {
   lab: ['labs', 'LabLogo'],
   'inference-provider': ['providers', 'ProviderLogo'],
@@ -254,13 +308,20 @@ const SETS = {
 }
 for (const category of Object.keys(catalog.categories)) {
   if (!SETS[category]) throw new Error(`no entry point for category ${category}`)
-  writeSet(...SETS[category], catalog.organizations.filter((o) => o.categories.includes(category)))
+  writeSet(
+    ...SETS[category],
+    catalog.organizations.filter((o) => o.categories.includes(category)),
+  )
 }
 writeSet('gpus', 'GpuLogo', catalog.gpus)
 
 // Models resolve by name the same way brandForModel does, without the catalog.
 const families = catalog.families
-const creators = Object.fromEntries(Object.entries(catalog.creators).filter(([, c]) => c.brand).map(([id, c]) => [id, c.brand]))
+const creators = Object.fromEntries(
+  Object.entries(catalog.creators)
+    .filter(([, c]) => c.brand)
+    .map(([id, c]) => [id, c.brand]),
+)
 const byFamily = Object.fromEntries(catalog.modelFamilies.filter((f) => f.brand).map((f) => [f.id, f.brand]))
 const familyOf = (id) => /^[a-z]+/.exec(id.slice(id.indexOf('/') + 1))?.[0]
 // Only the names that the family or creator rule gets wrong need a row.
@@ -268,10 +329,19 @@ const exceptions = Object.fromEntries(
   catalog.models
     .filter((m) => m.brand)
     .map((m) => [m.id.toLowerCase(), m.brand])
-    .filter(([id, brand]) => brand !== (families[familyOf(id)] || (id.includes('/') ? creators[id.split('/')[0]] : null))),
+    .filter(
+      ([id, brand]) => brand !== (families[familyOf(id)] || (id.includes('/') ? creators[id.split('/')[0]] : null)),
+    ),
 )
 {
-  const { imports, table } = iconTable([...Object.values(families), ...Object.values(creators), ...Object.values(byFamily), ...Object.values(exceptions)].filter(Boolean))
+  const { imports, table } = iconTable(
+    [
+      ...Object.values(families),
+      ...Object.values(creators),
+      ...Object.values(byFamily),
+      ...Object.values(exceptions),
+    ].filter(Boolean),
+  )
   write(
     join(reactSrc, 'sets/models.ts'),
     `${SET_HEADER}
@@ -301,7 +371,10 @@ export const ModelLogo = /* @__PURE__ */ createLogo((id) => icons[brandForModel(
 }
 write(
   join(reactSrc, 'sets/glyphs.ts'),
-  `// Generated.\n${registry.filter((r) => r.key.startsWith('glyph/')).map((r) => `export { ${r.name} } from '../icons/${r.name}.js'`).join('\n')}\n`,
+  `// Generated.\n${registry
+    .filter((r) => r.key.startsWith('glyph/'))
+    .map((r) => `export { ${r.name} } from '../icons/${r.name}.js'`)
+    .join('\n')}\n`,
 )
 
 // --- Swift asset catalog ---
@@ -327,7 +400,10 @@ for (const icon of icons) {
     .map(([k, v]) => ` ${k.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}="${v}"`)
     .join('')
   const file = (color) =>
-    `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${w}" height="${h}" viewBox="${svg.viewBox}"${attrs}>${forCoreSvg(svg.inner)}</svg>\n`.replaceAll('currentColor', color)
+    `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${w}" height="${h}" viewBox="${svg.viewBox}"${attrs}>${forCoreSvg(svg.inner)}</svg>\n`.replaceAll(
+      'currentColor',
+      color,
+    )
   const source = readFileSync(join(assets, icon.file), 'utf8')
   const oneInk = !/(?:fill|stroke|stop-color)="(?!none|currentColor|url)/.test(source)
   writeFileSync(join(dir, `${name}.svg`), file('#000000'))
@@ -335,7 +411,11 @@ for (const icon of icons) {
   // A colored icon with black parts needs a second drawing for dark mode.
   if (!oneInk && source.includes('currentColor')) {
     writeFileSync(join(dir, `${name}-dark.svg`), file('#ffffff'))
-    images.push({ idiom: 'universal', filename: `${name}-dark.svg`, appearances: [{ appearance: 'luminosity', value: 'dark' }] })
+    images.push({
+      idiom: 'universal',
+      filename: `${name}-dark.svg`,
+      appearances: [{ appearance: 'luminosity', value: 'dark' }],
+    })
   }
   imageSet(name, images, {
     'preserves-vector-representation': true,
@@ -350,7 +430,7 @@ const camel = (s) => {
   const c = p[0].toLowerCase() + p.slice(1)
   return /^\d/.test(c) ? `_${c}` : c
 }
-const cases = (type, ids) => {
+const cases = (ids) => {
   const seen = new Set()
   return ids
     .map((id) => {
@@ -366,13 +446,13 @@ write(
   `// Generated by scripts/generate.mjs.
 
 public enum InferenceBrand: String, CaseIterable, Identifiable, Sendable {
-${cases('InferenceBrand', Object.keys(catalog.brands))}
+${cases(Object.keys(catalog.brands))}
 
   public var id: String { rawValue }
 }
 
 public enum InferenceGlyph: String, CaseIterable, Identifiable, Sendable {
-${cases('InferenceGlyph', Object.keys(catalog.glyphs))}
+${cases(Object.keys(catalog.glyphs))}
 
   public var id: String { rawValue }
 }

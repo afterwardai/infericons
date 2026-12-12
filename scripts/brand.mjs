@@ -15,7 +15,10 @@ const C = { ink: '#121212', paper: '#FFFFFF', cream: '#F8F6F2', muted: '#6F6D6B'
 
 // --- type: Inter (OFL) ---
 const fonts = Object.fromEntries(
-  [400, 500, 600].map((w) => [w, fontkit.openSync(join(root, `node_modules/@fontsource/inter/files/inter-latin-${w}-normal.woff`))]),
+  [400, 500, 600].map((w) => [
+    w,
+    fontkit.openSync(join(root, `node_modules/@fontsource/inter/files/inter-latin-${w}-normal.woff`)),
+  ]),
 )
 function text(value, x, y, size, { weight = 500, color = C.ink, anchor = 'start', tracking = 0 } = {}) {
   const font = fonts[weight]
@@ -42,10 +45,15 @@ const tiles = (color, accent) =>
 const mark = (ground, color, accent = C.accent, radius = 15) =>
   `<rect width="64" height="64" rx="${radius}" fill="${ground}"/>${tiles(color, accent)}`
 const place = (inner, x, y, size) => `<g transform="translate(${x} ${y}) scale(${size / 64})">${inner}</g>`
-const svg = (w, h, body) => `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${body}</svg>\n`
+const svg = (w, h, body) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${body}</svg>\n`
 
 function lockup(x, y, size, ground = C.ink, color = C.paper) {
-  const name = text('Infericons', x + size * 1.3, y + size * 0.74, size * 0.7, { weight: 600, color: ground, tracking: -0.025 })
+  const name = text('Infericons', x + size * 1.3, y + size * 0.74, size * 0.7, {
+    weight: 600,
+    color: ground,
+    tracking: -0.025,
+  })
   return { width: size * 1.3 + name.width, svg: place(mark(ground, color), x, y, size) + name.svg }
 }
 
@@ -55,7 +63,10 @@ let copies = 0
 function logo(name, x, y, size) {
   const source = readFileSync(join(assets, `${name}.imageset/${name}.svg`), 'utf8')
   const [, attrs, inner] = /<svg\b([^>]*)>([\s\S]*)<\/svg>/.exec(source)
-  const [vx, vy, vw, vh] = /viewBox="([^"]+)"/.exec(attrs)[1].split(/[\s,]+/).map(Number)
+  const [vx, vy, vw, vh] = /viewBox="([^"]+)"/
+    .exec(attrs)[1]
+    .split(/[\s,]+/)
+    .map(Number)
   const paint = [...attrs.matchAll(/\s(fill|fill-rule|stroke|stroke-width)="[^"]*"/g)].map((m) => m[0]).join('')
   const scale = size / Math.max(vw, vh)
   const prefix = `l${copies++}-`
@@ -66,45 +77,77 @@ function logo(name, x, y, size) {
 const tile = ([name, x, y, size, turn], i) =>
   `<g transform="rotate(${turn} ${x} ${y})"><rect x="${x - size / 2}" y="${y - size / 2}" width="${size}" height="${size}" rx="${i % 2 ? size / 2 : size * 0.28}" fill="${C.cream}"/>${logo(name, x, y, size * 0.54)}</g>`
 
-const count = Object.values(catalog.brands).reduce((n, b) => n + Object.keys(b.variants).length, 0) + Object.keys(catalog.glyphs).length + catalog.organizations.filter((o) => o.logo).length
+const count =
+  Object.values(catalog.brands).reduce((n, b) => n + Object.keys(b.variants).length, 0) +
+  Object.keys(catalog.glyphs).length +
+  catalog.organizations.filter((o) => o.logo).length
 const total = count.toLocaleString('en-US')
 
 function social(w, h) {
   const mid = w / 2
   // name, x, y, size, tilt, for a 1200 x 630 frame
   const scattered = [
-    ['claude-color', 118, 112, 132, -10], ['mistral-color', 250, 236, 84, 12], ['meta-color', 92, 320, 96, 0], ['deepseek-color', 224, 440, 118, 8], ['nvidia-color', 78, 536, 82, -12], ['huggingface-color', 328, 562, 88, 6],
-    ['openai-mono', 1082, 108, 118, 10], ['gemini-color', 950, 232, 90, -8], ['qwen-color', 1112, 324, 96, 0], ['google-color', 972, 438, 126, -9], ['cohere-color', 1122, 540, 84, 12], ['ollama-mono', 872, 560, 86, -6],
+    ['claude-color', 118, 112, 132, -10],
+    ['mistral-color', 250, 236, 84, 12],
+    ['meta-color', 92, 320, 96, 0],
+    ['deepseek-color', 224, 440, 118, 8],
+    ['nvidia-color', 78, 536, 82, -12],
+    ['huggingface-color', 328, 562, 88, 6],
+    ['openai-mono', 1082, 108, 118, 10],
+    ['gemini-color', 950, 232, 90, -8],
+    ['qwen-color', 1112, 324, 96, 0],
+    ['google-color', 972, 438, 126, -9],
+    ['cohere-color', 1122, 540, 84, 12],
+    ['ollama-mono', 872, 560, 86, -6],
   ]
   const head = { anchor: 'middle', tracking: -0.035 }
   const brand = lockup(0, 0, 48)
-  return svg(w, h,
+  return svg(
+    w,
+    h,
     `<rect width="${w}" height="${h}" fill="${C.paper}"/>` +
       scattered.map(tile).join('') +
       `<g transform="translate(${mid - brand.width / 2} 76)">${brand.svg}</g>` +
       text('Every logo', mid, 252, 86, head).svg +
       text('in inference.', mid, 346, 86, head).svg +
       text(`${total} logos and icons`, mid, 416, 30, { weight: 400, color: C.muted, anchor: 'middle' }).svg +
-      text('for React and SwiftUI', mid, 456, 30, { weight: 400, color: C.muted, anchor: 'middle' }).svg)
+      text('for React and SwiftUI', mid, 456, 30, { weight: 400, color: C.muted, anchor: 'middle' }).svg,
+  )
 }
 
 function banner() {
   const scattered = [
-    ['claude-color', 92, 92, 104, -10], ['meta-color', 214, 190, 72, 0], ['deepseek-color', 110, 292, 92, 8], ['mistral-color', 270, 72, 62, 12], ['nvidia-color', 262, 316, 66, -10],
-    ['openai-mono', 1188, 94, 98, 10], ['qwen-color', 1064, 184, 74, 0], ['google-color', 1170, 290, 96, -9], ['gemini-color', 1012, 76, 66, -8], ['huggingface-color', 1018, 314, 68, 8],
+    ['claude-color', 92, 92, 104, -10],
+    ['meta-color', 214, 190, 72, 0],
+    ['deepseek-color', 110, 292, 92, 8],
+    ['mistral-color', 270, 72, 62, 12],
+    ['nvidia-color', 262, 316, 66, -10],
+    ['openai-mono', 1188, 94, 98, 10],
+    ['qwen-color', 1064, 184, 74, 0],
+    ['google-color', 1170, 290, 96, -9],
+    ['gemini-color', 1012, 76, 66, -8],
+    ['huggingface-color', 1018, 314, 68, 8],
   ]
   const brand = lockup(0, 0, 44)
-  return svg(1280, 400,
+  return svg(
+    1280,
+    400,
     `<rect width="1280" height="400" rx="28" fill="${C.paper}" stroke="${C.line}" stroke-width="2"/>` +
       scattered.map(tile).join('') +
       `<g transform="translate(${640 - brand.width / 2} 62)">${brand.svg}</g>` +
       text('Every logo in inference.', 640, 216, 62, { anchor: 'middle', tracking: -0.035 }).svg +
-      text(`${total} logos and icons for React and SwiftUI`, 640, 278, 24, { weight: 400, color: C.muted, anchor: 'middle' }).svg)
+      text(`${total} logos and icons for React and SwiftUI`, 640, 278, 24, {
+        weight: 400,
+        color: C.muted,
+        anchor: 'middle',
+      }).svg,
+  )
 }
 
 function sheet() {
   const card = (x, y, w, h, fill, body, label, labelColor = C.muted) =>
-    `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="24" fill="${fill}"/>${body}` + text(label, x + 24, y + h - 24, 18, { color: labelColor }).svg
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="24" fill="${fill}"/>${body}` +
+    text(label, x + 24, y + h - 24, 18, { color: labelColor }).svg
   const centered = (cx, cy, size, ground, color) => {
     const l = lockup(0, 0, size, ground, color)
     return `<g transform="translate(${cx - l.width / 2} ${cy - size / 2})">${l.svg}</g>`
@@ -112,10 +155,16 @@ function sheet() {
   const swatches = Object.entries({ Ink: C.ink, Paper: C.paper, Cream: C.cream, Muted: C.muted, Accent: C.accent })
     .map(([name, hex], i) => {
       const x = 48 + i * 304
-      return `<rect x="${x}" y="736" width="288" height="128" rx="20" fill="${hex}" stroke="${C.line}" stroke-width="2"/>` + text(name, x, 900, 20, { weight: 600 }).svg + text(hex, x, 928, 18, { weight: 400, color: C.muted }).svg
+      return (
+        `<rect x="${x}" y="736" width="288" height="128" rx="20" fill="${hex}" stroke="${C.line}" stroke-width="2"/>` +
+        text(name, x, 900, 20, { weight: 600 }).svg +
+        text(hex, x, 928, 18, { weight: 400, color: C.muted }).svg
+      )
     })
     .join('')
-  return svg(1600, 980,
+  return svg(
+    1600,
+    980,
     `<rect width="1600" height="980" fill="${C.paper}"/>` +
       text('Infericons brand kit', 48, 90, 48, { tracking: -0.03 }).svg +
       card(48, 130, 744, 280, C.cream, centered(420, 255, 72, C.ink, C.paper), 'Wordmark') +
@@ -123,15 +172,28 @@ function sheet() {
       card(48, 426, 364, 280, C.cream, place(mark(C.ink, C.paper), 156, 478, 148), 'Mark') +
       card(428, 426, 364, 280, C.ink, place(mark(C.paper, C.ink), 536, 478, 148), 'Mark, reversed', '#A8A6A3') +
       card(808, 426, 364, 280, C.cream, place(mark(C.ink, C.paper, C.paper), 916, 478, 148), 'One color') +
-      card(1188, 426, 364, 280, C.cream, text('Aa', 1370, 576, 112, { anchor: 'middle' }).svg + text('Inter 400, 500, 600', 1370, 626, 20, { weight: 400, color: C.muted, anchor: 'middle' }).svg, 'Type') +
-      swatches)
+      card(
+        1188,
+        426,
+        364,
+        280,
+        C.cream,
+        text('Aa', 1370, 576, 112, { anchor: 'middle' }).svg +
+          text('Inter 400, 500, 600', 1370, 626, 20, { weight: 400, color: C.muted, anchor: 'middle' }).svg,
+        'Type',
+      ) +
+      swatches,
+  )
 }
 
 const write = (name, data) => writeFileSync(join(out, name), data)
 write('mark.svg', svg(64, 64, mark(C.ink, C.paper)))
 write('mark-reversed.svg', svg(64, 64, mark(C.paper, C.ink)))
 write('mark-mono.svg', svg(64, 64, mark(C.ink, C.paper, C.paper)))
-for (const [name, ground, color] of [['wordmark', C.ink, C.paper], ['wordmark-reversed', C.paper, C.ink]]) {
+for (const [name, ground, color] of [
+  ['wordmark', C.ink, C.paper],
+  ['wordmark-reversed', C.paper, C.ink],
+]) {
   const l = lockup(0, 0, 64, ground, color)
   write(`${name}.svg`, svg(Math.ceil(l.width), 64, l.svg))
 }
@@ -149,7 +211,14 @@ const jobs = [
   ['banner.svg', 'banner.png', 2560, 800],
   ['brand-sheet.svg', 'brand-sheet.png', 1600, 980],
 ]
-execFileSync('swift', [join(root, 'scripts/brand-render.swift'), ...jobs.flatMap(([a, b, w, h]) => [join(out, a), join(out, b), String(w), String(h)])], { stdio: 'inherit' })
+execFileSync(
+  'swift',
+  [
+    join(root, 'scripts/brand-render.swift'),
+    ...jobs.flatMap(([a, b, w, h]) => [join(out, a), join(out, b), String(w), String(h)]),
+  ],
+  { stdio: 'inherit' },
+)
 
 // An .ico is a small header in front of PNG files.
 const pngs = [16, 32, 48].map((n) => [n, readFileSync(join(out, `icons/icon-${n}.png`))])

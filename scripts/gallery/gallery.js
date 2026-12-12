@@ -6,7 +6,19 @@ const byId = new Map(entries.map((e) => [e.id, e]))
 for (const e of entries) e.search = [norm(e.name), ...[...e.terms.split(' '), ...(e.gpus ?? [])].map(norm)]
 
 const FORMATS = { react: 'React', swift: 'SwiftUI', svg: 'SVG' }
-const VARIANTS = { color: 'Color', mono: 'Mono', full: 'Full logo', 'full-white': 'Full, white', white: 'White', text: 'Wordmark', 'text-color': 'Wordmark color', 'text-cn': 'Wordmark CN', 'brand-color': 'Lockup color', brand: 'Lockup', site: 'Site icon' }
+const VARIANTS = {
+  color: 'Color',
+  mono: 'Mono',
+  full: 'Full logo',
+  'full-white': 'Full, white',
+  white: 'White',
+  text: 'Wordmark',
+  'text-color': 'Wordmark color',
+  'text-cn': 'Wordmark CN',
+  'brand-color': 'Lockup color',
+  brand: 'Lockup',
+  site: 'Site icon',
+}
 const PAGE = 96
 
 let kind = 'all'
@@ -17,7 +29,16 @@ let shown = 0
 let open = null // { entry, variant }
 
 // The smallest entry point that holds this company's logo.
-const SETS = { lab: ['labs', 'LabLogo'], 'inference-provider': ['providers', 'ProviderLogo'], gateway: ['gateways', 'GatewayLogo'], neocloud: ['neoclouds', 'NeocloudLogo'], hyperscaler: ['hyperscalers', 'HyperscalerLogo'], 'gpu-provider': ['gpu-providers', 'GpuProviderLogo'], 'gpu-company': ['gpu-companies', 'GpuCompanyLogo'], sandbox: ['sandboxes', 'SandboxLogo'] }
+const SETS = {
+  lab: ['labs', 'LabLogo'],
+  'inference-provider': ['providers', 'ProviderLogo'],
+  gateway: ['gateways', 'GatewayLogo'],
+  neocloud: ['neoclouds', 'NeocloudLogo'],
+  hyperscaler: ['hyperscalers', 'HyperscalerLogo'],
+  'gpu-provider': ['gpu-providers', 'GpuProviderLogo'],
+  'gpu-company': ['gpu-companies', 'GpuCompanyLogo'],
+  sandbox: ['sandboxes', 'SandboxLogo'],
+}
 const reactLogo = (e) => {
   const [path, name] = SETS[e.category] ?? ['logo', 'CompanyLogo']
   return `import { ${name} } from 'infericons/${path}'\n\n<${name} id="${e.company}" size={32} />`
@@ -27,7 +48,16 @@ const reactLogo = (e) => {
 const variantsOf = (e) => [
   ...e.keys.map((key) => ({ key, id: key.split('/')[1], ...art[key] })),
   ...(e.logo
-    ? [{ id: 'site', plate: 'on-light', src: `assets/${e.logo}`, html: `<img loading="lazy" alt="" src="assets/${esc(e.logo)}">`, react: reactLogo(e), swift: `import InfericonsDirectory\n\nCompanyLogo("${e.company}", size: 32)` }]
+    ? [
+        {
+          id: 'site',
+          plate: 'on-light',
+          src: `assets/${e.logo}`,
+          html: `<img loading="lazy" alt="" src="assets/${esc(e.logo)}">`,
+          react: reactLogo(e),
+          swift: `import InfericonsDirectory\n\nCompanyLogo("${e.company}", size: 32)`,
+        },
+      ]
     : []),
 ]
 
@@ -40,7 +70,8 @@ const svgFile = (v) =>
 const codeFor = (v, f) => (f === 'svg' ? (isVector(v) ? svgFile(v) : null) : v[f])
 
 // Colors the three snippet languages. Every piece is escaped, matched or not.
-const TOKENS = /("[^"]*"|'[^']*')|\b(import|from)\b|(<\/?[A-Za-z][\w.]*|\/?>)|([\w:-]+(?==)|\b\w+(?=:))|(\b\d+\b)|(\.[a-z]\w*|\b[A-Z]\w*)/g
+const TOKENS =
+  /("[^"]*"|'[^']*')|\b(import|from)\b|(<\/?[A-Za-z][\w.]*|\/?>)|([\w:-]+(?==)|\b\w+(?=:))|(\b\d+\b)|(\.[a-z]\w*|\b[A-Z]\w*)/g
 const CLASSES = ['string', 'keyword', 'tag', 'attr', 'number', 'type']
 function highlight(code) {
   let out = ''
@@ -100,7 +131,9 @@ function find() {
   $('grid').innerHTML = ''
   $('hero').hidden = Boolean(q)
   $('empty').hidden = list.length > 0
-  $('count').textContent = list.length ? `${list.length.toLocaleString('en-US')} ${kind === 'glyph' ? 'icons' : 'results'}` : ''
+  $('count').textContent = list.length
+    ? `${list.length.toLocaleString('en-US')} ${kind === 'glyph' ? 'icons' : 'results'}`
+    : ''
   more()
 }
 
@@ -112,11 +145,15 @@ function more() {
   shown += html.length
   $('grid').insertAdjacentHTML('beforeend', html.join(''))
 }
-new IntersectionObserver(([hit]) => hit.isIntersecting && shown < results.length && more(), { rootMargin: '600px' }).observe($('more'))
+new IntersectionObserver(([hit]) => hit.isIntersecting && shown < results.length && more(), {
+  rootMargin: '600px',
+}).observe($('more'))
 
 // --- sheet ---
 function segmented(el, options, value, pick) {
-  el.innerHTML = Object.entries(options).map(([k, label]) => `<button data-v="${k}" aria-pressed="${k === value}">${label}</button>`).join('')
+  el.innerHTML = Object.entries(options)
+    .map(([k, label]) => `<button data-v="${k}" aria-pressed="${k === value}">${label}</button>`)
+    .join('')
   el.onclick = (event) => {
     const b = event.target.closest('button')
     if (b) pick(b.dataset.v)
@@ -142,9 +179,15 @@ function draw() {
   $('stage').innerHTML = v.html.replace(/(\sid="|url\(#|href="#)/g, '$1sheet-')
   $('variants').hidden = list.length < 2
   $('variants').innerHTML = list
-    .map((o, i) => `<button data-i="${i}" aria-pressed="${i === variant}"><span class="art ${o.plate}">${o.html.replace(/(\sid="|url\(#|href="#)/g, `$1v${i}-`)}</span>${VARIANTS[o.id] ?? o.id}</button>`)
+    .map(
+      (o, i) =>
+        `<button data-i="${i}" aria-pressed="${i === variant}"><span class="art ${o.plate}">${o.html.replace(/(\sid="|url\(#|href="#)/g, `$1v${i}-`)}</span>${VARIANTS[o.id] ?? o.id}</button>`,
+    )
     .join('')
-  segmented($('ground'), { auto: 'Auto', light: 'Light', dark: 'Dark' }, ground, (g) => ((ground = g), draw()))
+  segmented($('ground'), { auto: 'Auto', light: 'Light', dark: 'Dark' }, ground, (g) => {
+    ground = g
+    draw()
+  })
   segmented($('tabs'), FORMATS, format, setFormat)
   const code = codeFor(v, format)
   $('snippet').innerHTML = code ? highlight(code) : 'This logo has no SVG. Download the file, or copy React or SwiftUI.'
@@ -184,7 +227,10 @@ $('sheet').onclick = (e) => e.target === $('sheet') && $('sheet').close()
 $('close').onclick = () => $('sheet').close()
 $('variants').onclick = (e) => {
   const b = e.target.closest('button')
-  if (b) ((open.variant = Number(b.dataset.i)), draw())
+  if (b) {
+    open.variant = Number(b.dataset.i)
+    draw()
+  }
 }
 $('copy').onclick = () => copy(codeFor(variantsOf(open.entry)[open.variant], format), `${FORMATS[format]} code`)
 
@@ -201,12 +247,17 @@ $('grid').onclick = (event) => {
 // --- search and filters ---
 const count = (k) => entries.filter((e) => (k === 'all' ? e.kinds[0] !== 'glyph' : e.kinds.includes(k))).length
 const chips = () =>
-  segmented($('chips'), Object.fromEntries(Object.entries(kinds).map(([k, v]) => [k, `${v}<small>${count(k)}</small>`])), kind, (k) => {
-    kind = k
-    chips()
-    find()
-    scrollTo(0, 0)
-  })
+  segmented(
+    $('chips'),
+    Object.fromEntries(Object.entries(kinds).map(([k, v]) => [k, `${v}<small>${count(k)}</small>`])),
+    kind,
+    (k) => {
+      kind = k
+      chips()
+      find()
+      scrollTo(0, 0)
+    },
+  )
 
 $('q').oninput = () => {
   find()
@@ -214,7 +265,10 @@ $('q').oninput = () => {
 }
 $('q').onkeydown = (e) => {
   if (e.key === 'Enter' && results.length) show(results[0].id)
-  if (e.key === 'Escape') (($('q').value = ''), find())
+  if (e.key === 'Escape') {
+    $('q').value = ''
+    find()
+  }
 }
 addEventListener('keydown', (e) => {
   const typing = document.activeElement === $('q')
@@ -231,7 +285,11 @@ $('reset').onclick = () => {
 }
 
 const number = (n) => n.toLocaleString('en-US')
-$('totals').innerHTML = [['Assets', totals.icons + totals.logos], ['Vector icons', totals.icons], ['Company logos', totals.logos]]
+$('totals').innerHTML = [
+  ['Assets', totals.icons + totals.logos],
+  ['Vector icons', totals.icons],
+  ['Company logos', totals.logos],
+]
   .map(([label, n]) => `<div><dt>${label}</dt><dd>${number(n)}</dd></div>`)
   .join('')
 $('swift-line').innerHTML = highlight($('swift-line').textContent)
@@ -242,8 +300,22 @@ $('install').onclick = (event) => {
 
 // Logos scattered beside the headline: id, left %, top %, size px, tilt deg.
 const FLOATS = {
-  left: [['model-claude', 30, 17, 92, -10], ['mistral-ai', 72, 31, 60, 12], ['meta', 20, 47, 66, 0], ['deepseek', 62, 60, 84, 8], ['brand-nvidia', 24, 78, 58, -12], ['hugging-face', 70, 87, 64, 6]],
-  right: [['openai', 68, 16, 80, 10], ['model-gemini', 27, 29, 62, -8], ['alibaba-qwen', 76, 46, 66, 0], ['google', 38, 61, 90, -9], ['cohere', 74, 77, 60, 12], ['ollama', 30, 88, 58, -6]],
+  left: [
+    ['model-claude', 30, 17, 92, -10],
+    ['mistral-ai', 72, 31, 60, 12],
+    ['meta', 20, 47, 66, 0],
+    ['deepseek', 62, 60, 84, 8],
+    ['brand-nvidia', 24, 78, 58, -12],
+    ['hugging-face', 70, 87, 64, 6],
+  ],
+  right: [
+    ['openai', 68, 16, 80, 10],
+    ['model-gemini', 27, 29, 62, -8],
+    ['alibaba-qwen', 76, 46, 66, 0],
+    ['google', 38, 61, 90, -9],
+    ['cohere', 74, 77, 60, 12],
+    ['ollama', 30, 88, 58, -6],
+  ],
 }
 for (const [side, list] of Object.entries(FLOATS)) {
   const box = document.querySelector(`.floats.${side}`)
@@ -251,7 +323,12 @@ for (const [side, list] of Object.entries(FLOATS)) {
     const entry = byId.get(id)
     if (!entry) continue
     const v = variantsOf(entry)[0]
-    const b = Object.assign(document.createElement('button'), { className: 'float', onclick: () => show(id), ariaLabel: entry.name, title: entry.name })
+    const b = Object.assign(document.createElement('button'), {
+      className: 'float',
+      onclick: () => show(id),
+      ariaLabel: entry.name,
+      title: entry.name,
+    })
     b.style.cssText = `left:${x}%;top:${y}%;width:${size}px;height:${size}px;--turn:${turn}deg`
     b.innerHTML = v.html.replace(/(\sid="|url\(#|href="#)/g, `$1f-${id}-`)
     box.append(b)

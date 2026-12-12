@@ -99,19 +99,25 @@
   "scripts": {
     "collect": "node scripts/collect.mjs",
     "generate": "node scripts/generate.mjs",
-    "build": "npm run generate && npm run compile",
+    "build": "node scripts/contrib.mjs && npm run generate && npm run compile",
     "compile": "rm -rf packages/react/dist && tsc -p packages/react",
     "prepare": "npm run compile",
     "check": "node scripts/check.mjs",
     "preview": "node scripts/gallery.mjs",
     "fetch": "node scripts/fetch.mjs",
     "brand": "node scripts/brand.mjs",
-    "prepublishOnly": "npm run compile && npm run check"
+    "prepublishOnly": "npm run compile && npm run check",
+    "lint": "biome check",
+    "format": "biome check --write",
+    "typecheck": "tsc -p packages/react --noEmit",
+    "swift:lint": "git ls-files -z '*.swift' ':!*/Generated/*' | xargs -0 swift format lint --strict",
+    "swift:format": "git ls-files -z '*.swift' ':!*/Generated/*' | xargs -0 swift format --in-place"
   },
   "peerDependencies": {
     "react": ">=18"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.11",
     "@fontsource/inter": "^5.3.2",
     "@lobehub/icons-static-svg": "^1.107.0",
     "@types/react": "^19",

@@ -1,0 +1,27 @@
+name: Add or fix a logo
+description: Ask for a logo that is missing, wrong or out of date.
+title: "logo: "
+labels: [logo]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Company, model or project
+    validations:
+      required: true
+  - type: input
+    id: website
+    attributes:
+      label: Website
+      placeholder: https://
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official artwork
+      description: A brand or press page with the logo files.
+  - type: textarea
+    id: notes
+    attributes:
+      label: What is missing or wrong

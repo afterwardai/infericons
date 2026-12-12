@@ -35,7 +35,9 @@ final class InfericonsTests: XCTestCase {
   }
 
   func testEveryDirectoryLogoExists() {
-    let missing = InferenceCatalog.shared.organizations.filter { $0.logo != nil && DirectoryLogo.url(for: $0.id) == nil }
+    let missing = InferenceCatalog.shared.organizations.filter {
+      $0.logo != nil && DirectoryLogo.url(for: $0.id) == nil
+    }
     XCTAssertEqual(missing.map(\.id), [])
   }
 }

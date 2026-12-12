@@ -6,9 +6,10 @@ import { execFileSync } from 'node:child_process'
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { basename, dirname, extname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { parse } from 'yaml'
 import * as simple from 'simple-icons'
+import { parse } from 'yaml'
 import { CATEGORIES, companies, domainOf } from './companies.mjs'
+import { applyContributions, safeSvg } from './contrib.mjs'
 import { forCoreSvg } from './coresvg.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
@@ -37,7 +38,8 @@ const commit = (p) => execFileSync('git', ['-C', p, 'rev-parse', 'HEAD']).toStri
 const brands = {}
 const addBrand = (id, variant, from, source, title) => {
   const ext = extname(from).slice(1).toLowerCase()
-  const brand = (brands[id] ??= { name: title ?? id, source, variants: {} })
+  brands[id] ??= { name: title ?? id, source, variants: {} }
+  const brand = brands[id]
   if (brand.variants[variant]) return
   const rel = `brands/${id}/${variant}.${ext}`
   mkdirSync(join(out, 'brands', id), { recursive: true })
@@ -50,7 +52,10 @@ const kit = join(inferx, 'gui/vendor-internal/brand')
 addBrand('architect', 'color', join(kit, 'assets/logos/architect-mark.svg'), '@architect-xyz/brandkit', 'Architect')
 const prompt = join(out, 'brands/architect/mono.svg')
 // The bare prompt, which the Inference app draws beside model creators.
-writeFileSync(prompt, read(join(inferx, 'gui/packages/ui/public/assets/providers/architect.svg')).replaceAll('#000000', 'currentColor'))
+writeFileSync(
+  prompt,
+  read(join(inferx, 'gui/packages/ui/public/assets/providers/architect.svg')).replaceAll('#000000', 'currentColor'),
+)
 brands.architect.variants.mono = 'brands/architect/mono.svg'
 
 // The full logo (mark and wordmark) and the white versions for dark ground.
@@ -60,10 +65,15 @@ addBrand('architect', 'full-white', join(logos, 'full-logo-white.svg'), 'inferx:
 // The white mark is the clipped group of the white full logo, on its own.
 const whiteLogo = read(join(logos, 'full-logo-white.svg'))
 const markPath = /<g clip-path[^>]*>\s*(<path[^>]*>)/.exec(whiteLogo)?.[1]
-const clip = /<rect width="([\d.]+)" height="([\d.]+)" fill="white" transform="translate\(([\d.]+) ([\d.]+)\)"/.exec(whiteLogo)
+const clip = /<rect width="([\d.]+)" height="([\d.]+)" fill="white" transform="translate\(([\d.]+) ([\d.]+)\)"/.exec(
+  whiteLogo,
+)
 if (!markPath || !clip) throw new Error('the white full logo no longer has the expected mark')
 const [, w, h, x, y] = clip
-writeFileSync(join(out, 'brands/architect/white.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${w} ${h}">${markPath}</svg>\n`)
+writeFileSync(
+  join(out, 'brands/architect/white.svg'),
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x} ${y} ${w} ${h}">${markPath}</svg>\n`,
+)
 brands.architect.variants.white = 'brands/architect/white.svg'
 
 const SUFFIX = /^(.*?)-(text-color|text-cn|brand-color|color|text|brand)$/
@@ -91,7 +101,7 @@ for (const [dir, source] of extraDirs) {
     if (!['.svg', '.png', '.jpg', '.webp'].includes(ext)) continue
     const id = basename(file, extname(file)).toLowerCase()
     if (lobeIds.has(norm(id))) continue
-    let from = join(dir, file)
+    const from = join(dir, file)
     if (ext === '.webp') {
       const png = join(out, `${id}.png`)
       execFileSync('sips', ['-s', 'format', 'png', from, '--out', png], { stdio: 'ignore' })
@@ -103,12 +113,32 @@ for (const [dir, source] of extraDirs) {
 
 // --- generic glyphs for things that have no logo ---
 const GLYPHS = {
-  model: 'brain', gpu: 'gpu', cpu: 'cpu', sandbox: 'container', provider: 'server',
-  gateway: 'route', agent: 'bot', token: 'coins', auction: 'gavel', latency: 'timer',
-  throughput: 'gauge', health: 'activity', 'api-key': 'key-round', cloud: 'cloud',
-  storage: 'database', terminal: 'terminal', stream: 'zap', project: 'folder-git-2',
-  text: 'file-text', image: 'image', video: 'video', speech: 'audio-lines',
-  transcription: 'mic', embedding: 'binary', decision: 'split', sound: 'music',
+  model: 'brain',
+  gpu: 'gpu',
+  cpu: 'cpu',
+  sandbox: 'container',
+  provider: 'server',
+  gateway: 'route',
+  agent: 'bot',
+  token: 'coins',
+  auction: 'gavel',
+  latency: 'timer',
+  throughput: 'gauge',
+  health: 'activity',
+  'api-key': 'key-round',
+  cloud: 'cloud',
+  storage: 'database',
+  terminal: 'terminal',
+  stream: 'zap',
+  project: 'folder-git-2',
+  text: 'file-text',
+  image: 'image',
+  video: 'video',
+  speech: 'audio-lines',
+  transcription: 'mic',
+  embedding: 'binary',
+  decision: 'split',
+  sound: 'music',
 }
 const glyphs = {}
 for (const [id, name] of Object.entries(GLYPHS)) {
@@ -118,7 +148,10 @@ for (const [id, name] of Object.entries(GLYPHS)) {
 
 for (const file of readdirSync(join(kit, 'assets/icons')).sort()) {
   const id = `architect-${basename(file, '.svg')}`
-  writeFileSync(join(out, 'glyphs', `${id}.svg`), read(join(kit, 'assets/icons', file)).replace(/stroke="#[0-9A-Fa-f]{6}"/, 'stroke="currentColor"'))
+  writeFileSync(
+    join(out, 'glyphs', `${id}.svg`),
+    read(join(kit, 'assets/icons', file)).replace(/stroke="#[0-9A-Fa-f]{6}"/, 'stroke="currentColor"'),
+  )
   glyphs[id] = `glyphs/${id}.svg`
 }
 // --- directory: organizations, projects, sandboxes, GPUs from the Data Hub ---
@@ -127,19 +160,28 @@ const logoSources = JSON.parse(read(join(logoDir, 'sources.json')))
 
 // The name of a record is not always the id of its artwork.
 const BRAND_ALIAS = {
-  'allen-institute-for-ai': 'ai2', 'mistral-ai': 'mistral', 'moonshot-ai': 'moonshot',
-  'black-forest-labs': 'bfl', 'z-ai': 'zai', 'alibaba-qwen': 'qwen', 'ai21-labs': 'ai21',
-  'stability-ai': 'stability', 'together-ai': 'together', 'fireworks-ai': 'fireworks',
-  'nous-research': 'nousresearch', '01-ai': 'zeroone', 'aws': 'aws',
+  'allen-institute-for-ai': 'ai2',
+  'mistral-ai': 'mistral',
+  'moonshot-ai': 'moonshot',
+  'black-forest-labs': 'bfl',
+  'z-ai': 'zai',
+  'alibaba-qwen': 'qwen',
+  'ai21-labs': 'ai21',
+  'stability-ai': 'stability',
+  'together-ai': 'together',
+  'fireworks-ai': 'fireworks',
+  'nous-research': 'nousresearch',
+  '01-ai': 'zeroone',
+  aws: 'aws',
 }
 const brandByNorm = new Map(Object.keys(brands).map((id) => [norm(id), id]))
-const brandFor = (slug, name) =>
-  BRAND_ALIAS[slug] ?? brandByNorm.get(norm(slug)) ?? brandByNorm.get(norm(name)) ?? null
+const brandFor = (slug, name) => BRAND_ALIAS[slug] ?? brandByNorm.get(norm(slug)) ?? brandByNorm.get(norm(name)) ?? null
 
 const organizations = []
 const projects = []
 const gpuNames = new Set()
-const hubOrgs = readdirSync(join(hub, 'data/organizations')).sort()
+const hubOrgs = readdirSync(join(hub, 'data/organizations'))
+  .sort()
   .map((file) => parse(read(join(hub, 'data/organizations', file))))
 const all = companies(hubOrgs)
 
@@ -177,12 +219,6 @@ const addVector = (id, name, source, files) => {
     brands[id].variants[variant] = rel
   }
 }
-// The markup is inlined into pages, so anything that could run, fetch or
-// restyle the page stays out.
-const safeSvg = (svg) =>
-  /<svg\b[\s\S]*<\/svg>/.test(svg) &&
-  !/<script|<style|<foreignObject|<image|\son\w+=|href\s*=\s*["'](?!#)|url\(\s*["']?(?!#)/i.test(svg)
-
 function ownVector(company) {
   const modelsdev = company.modelsdev && join(root, 'vendor/modelsdev', `${company.modelsdev}.svg`)
   if (modelsdev && existsSync(modelsdev) && safeSvg(read(modelsdev))) {
@@ -204,7 +240,19 @@ function ownVector(company) {
 }
 
 // Companies whose name is also the name of another company's artwork.
-const NOT_THAT_BRAND = new Set(['flux', 'foundry', 'render', 'beam', 'golem', 'kernel', 'steel', 'lifo', 'ori', 'radiant', 'positron'])
+const NOT_THAT_BRAND = new Set([
+  'flux',
+  'foundry',
+  'render',
+  'beam',
+  'golem',
+  'kernel',
+  'steel',
+  'lifo',
+  'ori',
+  'radiant',
+  'positron',
+])
 const webDir = join(root, 'vendor/web')
 const webSources = JSON.parse(read(join(webDir, 'sources.json')))
 for (const company of all) {
@@ -221,7 +269,7 @@ for (const company of all) {
     website: company.url,
     brand: matched ?? ownVector(company),
     logo,
-    logoSource: logo ? (fromHub ? logoSources[company.id]?.source : own?.source) ?? null : null,
+    logoSource: logo ? ((fromHub ? logoSources[company.id]?.source : own?.source) ?? null) : null,
   })
 }
 organizations.sort((a, b) => a.id.localeCompare(b.id))
@@ -266,13 +314,23 @@ for (const line of read(join(hub, 'data/archive/market_listings.jsonl')).split('
 }
 const gpus = new Map()
 for (const raw of gpuNames) {
-  const name = raw.replace(/^(NVIDIA|AMD|Intel)\s+/i, '').replace(/\s+\d+\s?GB.*$/i, '').trim()
-  const vendor = /^(AMD|MI\d|Instinct|Radeon)/i.test(raw) ? 'amd'
-    : /gaudi|^intel/i.test(raw) ? 'intel'
-    : /tpu|^google/i.test(raw) ? 'google'
-    : /trainium|inferentia/i.test(raw) ? 'aws'
-    : 'nvidia'
-  const id = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+  const name = raw
+    .replace(/^(NVIDIA|AMD|Intel)\s+/i, '')
+    .replace(/\s+\d+\s?GB.*$/i, '')
+    .trim()
+  const vendor = /^(AMD|MI\d|Instinct|Radeon)/i.test(raw)
+    ? 'amd'
+    : /gaudi|^intel/i.test(raw)
+      ? 'intel'
+      : /tpu|^google/i.test(raw)
+        ? 'google'
+        : /trainium|inferentia/i.test(raw)
+          ? 'aws'
+          : 'nvidia'
+  const id = name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
   if (id) gpus.set(id, { id, name, vendor, brand: brands[vendor] ? vendor : null })
 }
 
@@ -289,24 +347,47 @@ for (const [, key, quoted, name, icon] of block(read(join(marks, 'creators.ts'))
   creators[key ?? quoted] = { name, brand: brandByNorm.get(norm(icon)) ?? null }
 }
 const families = Object.fromEntries(
-  [...block(read(join(marks, 'modelArt.ts')), 'ICON_BY_FAMILY').matchAll(/^\s+(\w+): '([^']+)',/gm)]
-    .map(([, family, icon]) => [family, brandByNorm.get(norm(icon)) ?? null]),
+  [...block(read(join(marks, 'modelArt.ts')), 'ICON_BY_FAMILY').matchAll(/^\s+(\w+): '([^']+)',/gm)].map(
+    ([, family, icon]) => [family, brandByNorm.get(norm(icon)) ?? null],
+  ),
 )
 
 // Families that the Inference app does not map yet.
 const MORE_FAMILIES = {
-  abliterated: null, o: 'openai', text: null, wan: 'alibaba', tongyi: 'alibaba', happyhorse: 'alibaba',
-  seedance: 'bytedance', skylark: 'bytedance', step: 'stepfun', voyage: 'voyage', voxtral: 'mistral',
-  embed: 'cohere', pixverse: 'pixverse', perplexity: 'perplexity', solar: 'upstage', muse: 'meta',
-  relace: 'relace', wizardlm: 'microsoft', venice: 'venice', diffusiongemma: 'gemma',
-  scribe: 'elevenlabs', nvidia: 'nvidia',
+  abliterated: null,
+  o: 'openai',
+  text: null,
+  wan: 'alibaba',
+  tongyi: 'alibaba',
+  happyhorse: 'alibaba',
+  seedance: 'bytedance',
+  skylark: 'bytedance',
+  step: 'stepfun',
+  voyage: 'voyage',
+  voxtral: 'mistral',
+  embed: 'cohere',
+  pixverse: 'pixverse',
+  perplexity: 'perplexity',
+  solar: 'upstage',
+  muse: 'meta',
+  relace: 'relace',
+  wizardlm: 'microsoft',
+  venice: 'venice',
+  diffusiongemma: 'gemma',
+  scribe: 'elevenlabs',
+  nvidia: 'nvidia',
 }
 for (const [family, id] of Object.entries(MORE_FAMILIES)) {
   if (id && brands[id]) families[family] ??= id
 }
 // Names whose first word alone does not say who made the model.
-const PREFIXES = [['text-embedding-ada', 'openai'], ['text-embedding-3', 'openai'],
-  ['text-multilingual-embedding', 'google'], ['text-embedding-v', 'alibaba'], ['z-image', 'zai']]
+const PREFIXES = [
+  ['text-embedding-ada', 'openai'],
+  ['text-embedding-3', 'openai'],
+  ['text-multilingual-embedding', 'google'],
+  ['text-embedding-v', 'alibaba'],
+  ['z-image', 'zai'],
+]
 
 const snapshot = join(root, 'catalog/models.snapshot.json')
 let served
@@ -318,7 +399,7 @@ if (process.argv.includes('--refresh-models') || !existsSync(snapshot)) {
     .filter((m) => m.match_type === 'exact')
     .map((m) => ({ id: m.id, modality: m.modality }))
   mkdirSync(dirname(snapshot), { recursive: true })
-  writeFileSync(snapshot, JSON.stringify(served, null, 1) + '\n')
+  writeFileSync(snapshot, `${JSON.stringify(served, null, 1)}\n`)
 } else served = JSON.parse(read(snapshot))
 
 const models = served.map(({ id, modality }) => {
@@ -350,7 +431,10 @@ const catalog = {
   gpus: [...gpus.values()].sort((a, b) => a.id.localeCompare(b.id)),
   models,
 }
-writeFileSync(join(root, 'catalog/catalog.json'), JSON.stringify(catalog, null, 1) + '\n')
+applyContributions(catalog)
+// Sources may have new artwork under an old name, so convert every logo again.
+rmSync(join(root, 'packages/react/assets/directory'), { recursive: true, force: true })
+writeFileSync(join(root, 'catalog/catalog.json'), `${JSON.stringify(catalog, null, 1)}\n`)
 
 console.log({
   brands: Object.keys(brands).length,
@@ -360,11 +444,18 @@ console.log({
   logos: organizations.filter((o) => o.logo).length,
   orgsWithBrand: organizations.filter((o) => o.brand).length,
   modelFamilies: modelFamilies.length,
-  familiesWithoutArt: modelFamilies.filter((f) => !f.brand && !byId.get(f.maker)?.logo && !byId.get(f.maker)?.brand).map((f) => f.id),
-  categories: Object.fromEntries(Object.keys(CATEGORIES).map((c) => {
-    const list = organizations.filter((o) => o.categories.includes(c))
-    return [c, `${list.filter((o) => o.logo || o.brand).length}/${list.length}, ${list.filter((o) => o.brand).length} vector`]
-  })),
+  familiesWithoutArt: modelFamilies
+    .filter((f) => !f.brand && !byId.get(f.maker)?.logo && !byId.get(f.maker)?.brand)
+    .map((f) => f.id),
+  categories: Object.fromEntries(
+    Object.keys(CATEGORIES).map((c) => {
+      const list = organizations.filter((o) => o.categories.includes(c))
+      return [
+        c,
+        `${list.filter((o) => o.logo || o.brand).length}/${list.length}, ${list.filter((o) => o.brand).length} vector`,
+      ]
+    }),
+  ),
   projects: projects.length,
   gpus: gpus.size,
   creators: Object.keys(creators).length,

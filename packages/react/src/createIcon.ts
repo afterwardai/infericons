@@ -1,4 +1,4 @@
-import { createElement, useId, type ImgHTMLAttributes, type ReactElement, type SVGProps } from 'react'
+import { createElement, type ImgHTMLAttributes, type ReactElement, type SVGProps, useId } from 'react'
 
 export interface IconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   /** Height of the icon. A wordmark gets the width that its shape needs. */
@@ -7,8 +7,7 @@ export interface IconProps extends Omit<SVGProps<SVGSVGElement>, 'ref'> {
   title?: string
 }
 
-const a11y = (title: string | undefined) =>
-  title ? { role: 'img', 'aria-label': title } : { 'aria-hidden': true }
+const a11y = (title: string | undefined) => (title ? { role: 'img', 'aria-label': title } : { 'aria-hidden': true })
 
 export function createIcon(
   displayName: string,
@@ -24,9 +23,7 @@ export function createIcon(
     const unique = useId().replace(/:/g, '')
     // Two copies of one icon must not share gradient ids: a hidden first copy
     // would leave the second one unpainted.
-    const html = hasIds
-      ? markup.replace(/(\sid="|url\(#|href="#)([^")]+)/g, `$1${unique}-$2`)
-      : markup
+    const html = hasIds ? markup.replace(/(\sid="|url\(#|href="#)([^")]+)/g, `$1${unique}-$2`) : markup
     const scaled = typeof size === 'number' ? size * ratio : ratio === 1 ? size : `calc(${size} * ${ratio})`
     return createElement('svg', {
       xmlns: 'http://www.w3.org/2000/svg',
