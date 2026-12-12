@@ -33,10 +33,10 @@ One company can be in more than one set. Not every company has a logo.
 ### React
 
 ```bash
-npm install github:afterwardai/infericon
+npm install infericons
 ```
 
-Needs React 18 or newer. The package builds itself on install.
+Needs React 18 or newer.
 
 ### SwiftUI
 

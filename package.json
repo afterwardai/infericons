@@ -3,7 +3,25 @@
   "version": "0.1.0",
   "description": "Logos and icons for the inference market, for React",
   "license": "MIT",
-  "private": true,
+  "keywords": [
+    "icons",
+    "logos",
+    "react",
+    "swiftui",
+    "llm",
+    "ai",
+    "inference",
+    "gpu"
+  ],
+  "homepage": "https://github.com/afterwardai/infericon#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/afterwardai/infericon.git"
+  },
+  "bugs": "https://github.com/afterwardai/infericon/issues",
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "sideEffects": false,
   "exports": {
@@ -43,7 +61,8 @@
     "check": "node scripts/check.mjs",
     "preview": "node scripts/gallery.mjs",
     "fetch": "node scripts/fetch.mjs",
-    "brand": "node scripts/brand.mjs"
+    "brand": "node scripts/brand.mjs",
+    "prepublishOnly": "npm run compile && npm run check"
   },
   "peerDependencies": {
     "react": ">=18"
