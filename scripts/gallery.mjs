@@ -1,5 +1,5 @@
 // Writes preview/: a searchable gallery with copy-ready React, SwiftUI and SVG.
-import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { copyFileSync, cpSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { icons } from '../packages/react/dist/registry.js'
@@ -36,7 +36,7 @@ for (const [key, Icon] of Object.entries(icons)) {
   // The prefix keeps gradient ids of two icons apart on one page.
   const html = renderToStaticMarkup(createElement(Icon, { size: '100%' }), { identifierPrefix: key.replace(/\W/g, '_') })
     .replace(/<link[^>]*>/g, '')
-    .replace(/src="file:[^"]*\/assets\//g, 'src="../packages/react/assets/')
+    .replace(/src="file:[^"]*\/assets\//g, 'src="react-assets/')
   const [id, variant] = key.split('/')
   const glyph = id === 'glyph'
   const plate = /white$/.test(variant) && !glyph ? 'on-dark' : variant === 'full' || html.startsWith('<img') || darkOnly(html) ? 'on-light' : ''
@@ -118,4 +118,7 @@ mkdirSync(at('../preview/'), { recursive: true })
 writeFileSync(at('../preview/data.js'), `window.GALLERY=${JSON.stringify({ kinds, entries, art, totals: { icons: Object.keys(art).length, logos: catalog.organizations.filter((o) => o.logo).length } })}`)
 for (const f of ['index.html', 'gallery.css', 'gallery.js']) copyFileSync(at(`./gallery/${f}`), at(`../preview/${f}`))
 for (const f of ['mark.svg', 'icons/favicon.ico', 'icons/apple-touch-icon.png']) copyFileSync(at(`../brand/${f}`), at(`../preview/${f.split('/').pop()}`))
+// Everything the page shows lives under preview/, so any static host can serve it.
+cpSync(at('../assets/directory'), at('../preview/assets/directory'), { recursive: true })
+cpSync(at('../packages/react/assets'), at('../preview/react-assets'), { recursive: true, filter: (p) => !p.endsWith('/directory') })
 console.log(`wrote preview/: ${entries.length} entries`)

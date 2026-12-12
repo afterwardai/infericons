@@ -27,7 +27,7 @@ const reactLogo = (e) => {
 const variantsOf = (e) => [
   ...e.keys.map((key) => ({ key, id: key.split('/')[1], ...art[key] })),
   ...(e.logo
-    ? [{ id: 'site', plate: 'on-light', src: `../assets/${e.logo}`, html: `<img loading="lazy" alt="" src="../assets/${esc(e.logo)}">`, react: reactLogo(e), swift: `import InfericonsDirectory\n\nCompanyLogo("${e.company}", size: 32)` }]
+    ? [{ id: 'site', plate: 'on-light', src: `assets/${e.logo}`, html: `<img loading="lazy" alt="" src="assets/${esc(e.logo)}">`, react: reactLogo(e), swift: `import InfericonsDirectory\n\nCompanyLogo("${e.company}", size: 32)` }]
     : []),
 ]
 
