@@ -18,6 +18,7 @@ const swiftDirectory = join(swift, 'InfericonsDirectory/Resources')
 for (const d of [
   join(reactSrc, 'icons'),
   join(reactSrc, 'sets'),
+  join(reactSrc, 'logos'),
   xc,
   swiftDirectory,
   join(swift, 'Infericons/Generated'),
@@ -115,7 +116,11 @@ for (const { name } of registry) {
 }
 write(
   join(reactSrc, 'index.ts'),
-  `${[`export type { IconProps } from './createIcon.js'`, ...exportsList].join('\n')}\n`,
+  `${[
+    `export type { IconProps } from './createIcon.js'`,
+    `export { Infericon, type InfericonId, type InfericonProps, resolveInfericon } from './infericon.js'`,
+    ...exportsList,
+  ].join('\n')}\n`,
 )
 write(
   join(reactSrc, 'registry.ts'),
@@ -343,11 +348,8 @@ const exceptions = Object.fromEntries(
     ].filter(Boolean),
   )
   write(
-    join(reactSrc, 'sets/models.ts'),
-    `${SET_HEADER}
-${imports}
-
-${table}
+    join(reactSrc, 'modelBrand.ts'),
+    `// Generated.
 const exceptions: Record<string, string> = ${json(exceptions)}
 const byFamily: Record<string, string> = ${json(byFamily)}
 const families: Record<string, string | null> = ${json(families)}
@@ -362,10 +364,54 @@ export function brandForModel(model: string): string | null {
   const family = /^[a-z]+/.exec(full.slice(slash + 1))?.[0]
   return (family && families[family]) || (slash > 0 ? creators[full.slice(0, slash)] : null) || null
 }
+`,
+  )
+  write(
+    join(reactSrc, 'sets/models.ts'),
+    `${SET_HEADER}
+import { brandForModel } from '../modelBrand.js'
+export { brandForModel }
+${imports}
 
+${table}
 export const ids: readonly string[] = ${json(catalog.modelFamilies.filter((f) => f.brand && bestIcon(f.brand)).map((f) => f.id))}
 
 export const ModelLogo = /* @__PURE__ */ createLogo((id) => icons[brandForModel(id) ?? ''])
+`,
+  )
+}
+// --- the Infericon component: one loader for each piece of artwork ---
+const rasterOnly = logos.filter((o) => !o.brand)
+for (const o of rasterOnly) {
+  write(join(reactSrc, `logos/${o.id}.ts`), `export default new URL('../../assets/${webp(o)}', import.meta.url).href\n`)
+}
+{
+  const withBrand = catalog.organizations.filter((o) => o.brand)
+  const gpus = catalog.gpus.filter((g) => g.brand)
+  const table = (rows) => `{\n${rows.map(([k, v]) => `  ${json(k)}: ${v},`).join('\n')}\n}`
+  const known = new Set([
+    ...[...withBrand, ...rasterOnly, ...gpus].map((e) => e.id),
+    ...Object.keys(catalog.brands),
+    ...Object.keys(catalog.glyphs),
+  ])
+  write(
+    join(reactSrc, 'infericonData.ts'),
+    `// Generated. Names only: each loader downloads its artwork when called.
+export type KnownId =
+${[...known]
+  .sort()
+  .map((id) => `  | ${json(id)}`)
+  .join('\n')}
+
+export const brandOfCompany: Record<string, string> = ${table(withBrand.map((o) => [o.id, json(o.brand)]))}
+
+export const brandOfGpu: Record<string, string> = ${table(gpus.map((g) => [g.id, json(g.brand)]))}
+
+export const variantsOfBrand: Record<string, string[]> = ${table(Object.entries(catalog.brands).map(([id, b]) => [id, json(Object.keys(b.variants))]))}
+
+export const iconLoaders: Record<string, () => Promise<object>> = ${table(registry.map((r) => [r.key, `() => import('./icons/${r.name}.js')`]))}
+
+export const logoLoaders: Record<string, () => Promise<{ default: string }>> = ${table(rasterOnly.map((o) => [o.id, `() => import('./logos/${o.id}.js')`]))}
 `,
   )
 }

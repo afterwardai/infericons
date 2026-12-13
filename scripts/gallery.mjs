@@ -2,6 +2,7 @@
 import { copyFileSync, cpSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
+import { resolveInfericon } from '../packages/react/dist/infericon.js'
 import { icons } from '../packages/react/dist/registry.js'
 
 const at = (p) => new URL(p, import.meta.url)
@@ -131,7 +132,21 @@ for (const id of Object.keys(catalog.glyphs)) {
   entries.push({ id: `glyph-${id}`, name, kinds: ['glyph'], keys: [`glyph/${id}`], terms: `${id} icon glyph` })
 }
 
-for (const e of entries) if (e.company) e.category = byId.get(e.company)?.categories[0]
+for (const e of entries) {
+  if (!e.company) continue
+  e.category = byId.get(e.company)?.categories[0]
+  // False when the company also has a vector mark, which Infericon would draw.
+  e.rasterById = resolveInfericon(e.company) === `logo/${e.company}`
+}
+
+// `<Infericon id>` is shorter, wherever the id gives this very icon.
+for (const key of Object.keys(art)) {
+  const [group, name] = key.split('/')
+  const id = group === 'glyph' ? name : group
+  const variant = group === 'glyph' || resolveInfericon(id) === key ? '' : ` variant="${name}"`
+  if (resolveInfericon(id, group === 'glyph' || !variant ? undefined : name) !== key) continue
+  art[key].react = `import { Infericon } from 'infericons'\n\n<Infericon id="${id}"${variant} size={32} />`
+}
 
 // A GPU name such as H100 finds the company that makes it.
 for (const gpu of catalog.gpus) {

@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { createElement } from 'react'
-import { renderToStaticMarkup } from 'react-dom/server'
+import { renderToReadableStream, renderToStaticMarkup } from 'react-dom/server'
 import {
   models as allModels,
   brandForModel,
@@ -47,6 +47,21 @@ for (const [path, { default: file }] of Object.entries(exports)) {
 }
 const models = await import('../packages/react/dist/sets/models.js')
 for (const m of allModels) assert.equal(models.brandForModel(m.id), brandForModel(m.id), m.id)
+
+// Every id that Infericon takes must resolve, and its artwork must load.
+const data = await import('../packages/react/dist/infericonData.js')
+const main = await import('../packages/react/dist/index.js')
+for (const loader of Object.values(data.iconLoaders)) assert.ok(Object.values(await loader())[0])
+for (const loader of Object.values(data.logoLoaders)) assert.ok(existsSync(new URL((await loader()).default)))
+const known = [data.brandOfCompany, data.logoLoaders, data.variantsOfBrand, data.brandOfGpu].flatMap(Object.keys)
+for (const id of known) assert.ok(main.resolveInfericon(id), id)
+assert.equal(main.resolveInfericon('claude'), 'claude/color')
+assert.equal(main.resolveInfericon('claude', 'text'), 'claude/text')
+assert.equal(main.resolveInfericon('claude-sonnet-5-5'), 'claude/color')
+assert.equal(main.resolveInfericon('constructor'), null)
+const page = await renderToReadableStream(createElement(main.Infericon, { id: 'claude', size: 32 }))
+await page.allReady
+assert.match(await new Response(page).text(), /<svg/)
 
 assert.equal(brandForModel('claude-sonnet-5-5'), 'claude')
 assert.equal(brandForModel('meta-llama/llama-9'), 'llama')

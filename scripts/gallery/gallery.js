@@ -40,6 +40,7 @@ const SETS = {
   sandbox: ['sandboxes', 'SandboxLogo'],
 }
 const reactLogo = (e) => {
+  if (e.rasterById) return `import { Infericon } from 'infericons'\n\n<Infericon id="${e.company}" size={32} />`
   const [path, name] = SETS[e.category] ?? ['logo', 'CompanyLogo']
   return `import { ${name} } from 'infericons/${path}'\n\n<${name} id="${e.company}" size={32} />`
 }

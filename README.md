@@ -38,6 +38,12 @@ npm install infericons
 
 Needs React 18 or newer.
 
+```tsx
+import { Infericon } from 'infericons'
+
+<Infericon id="claude" size={24} />
+```
+
 ### Keep your bundle small
 
 Import one icon, or one set. Your app then ships only that artwork.
@@ -45,6 +51,7 @@ Import one icon, or one set. Your app then ships only that artwork.
 | Import | Gives | Minified, gzipped |
 |---|---|---|
 | `infericons` | one named icon, such as `Claude` | about 1 KB for one |
+| `infericons` | `<Infericon id="…" />`, any logo | about 53 KB, then each logo as it shows |
 | `infericons/glyphs` | interface icons | per icon |
 | `infericons/gpus` | `<GpuLogo id="h100-sxm" />` | 2 KB |
 | `infericons/sandboxes` | `<SandboxLogo id="…" />` | 8 KB |
@@ -81,6 +88,27 @@ In Xcode, choose **File > Add Package Dependencies** and paste the URL.
 Needs Swift 5.9, and iOS 16, macOS 13 or visionOS 1.
 
 ## React
+
+`<Infericon>` draws any logo from its id: a company, a brand, a model name, a
+GPU or a glyph.
+
+```tsx
+import { Infericon } from 'infericons'
+
+<Infericon id="openai" size={24} />
+<Infericon id="claude" variant="text" size={24} />
+<Infericon id="claude-sonnet-5-5" size={24} title="Claude" />
+<Infericon id="h100-sxm" size={24} />
+<Infericon id="gpu" size={24} />
+```
+
+Known ids autocomplete, and an unknown id draws nothing. `variant` is `color`
+unless you say. The component downloads only the logos that it shows. Because of
+that, an empty box of the same size shows until the logo arrives, and
+`renderToString` gives that box. Your build holds one small file for each logo.
+
+When you know the logo as you write the code, import it by name. It shows at
+once:
 
 ```tsx
 import { ClaudeColor, Openai, GpuGlyph } from 'infericons'

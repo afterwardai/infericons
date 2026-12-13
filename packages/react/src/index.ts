@@ -1,4 +1,5 @@
 export type { IconProps } from './createIcon.js'
+export { Infericon, type InfericonId, type InfericonProps, resolveInfericon } from './infericon.js'
 export { Icon302Ai } from './icons/Icon302Ai.js'
 export { Icon50x } from './icons/Icon50x.js'
 export { AbacusAi } from './icons/AbacusAi.js'
